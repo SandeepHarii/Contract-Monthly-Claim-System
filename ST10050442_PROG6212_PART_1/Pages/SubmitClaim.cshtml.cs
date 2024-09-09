@@ -22,6 +22,10 @@ namespace ST10050442_PROG6212_PART_1.Pages
         public decimal HourlyRate { get; set; }
 
         [BindProperty]
+        [Required]
+        public decimal Amount { get; set; }
+
+        [BindProperty]
         [Required(ErrorMessage = "Please upload a supporting document.")]
         public IFormFile SupportingDocument { get; set; }
 

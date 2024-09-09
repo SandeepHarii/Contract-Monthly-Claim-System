@@ -280,7 +280,6 @@ table {
             color: #00aaff; /* Light Blue Hover */
         }
 
-
 /* Status Labels */
 .status-label {
     padding: 4px 8px; /* Padding inside the status label */
@@ -339,4 +338,42 @@ table {
 
     .track-table tr:nth-child(even) {
         background-color: #f4f4f4; /* Light Grey for alternate rows */
+    }
+/* Approve and Reject Buttons */
+.approve-button {
+    background-color: #28a745; /* Green for Approve */
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+    .approve-button:hover {
+        background-color: #218838; /* Darker Green Hover */
+    }
+
+.reject-button {
+    background-color: #dc3545; /* Red for Reject */
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+    .reject-button:hover {
+        background-color: #c82333; /* Darker Red Hover */
     }

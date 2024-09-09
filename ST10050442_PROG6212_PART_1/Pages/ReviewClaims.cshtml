@@ -1,0 +1,120 @@
+﻿@page
+@model ST10050442_PROG6212_PART_1.Pages.ReviewClaimsModel
+@{
+    ViewData["Title"] = "Review Claims";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve/Reject Claims</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper">
+            <h2 class="text-primary">Approve/Reject Claims</h2>
+            <hr />
+            <!-- Claim Table -->
+            <div class="claim-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Example row, repeat this block for each claim -->
+                        <tr>
+                            <td>John</td>
+                            <td>Doe</td>
+                            <td>2024-09-01</td>
+                            <td><span class="status-label pending">Pending</span></td>
+                            <td><button class="view-button" onclick="showDetails('John', 'Doe', '2024-09-01', 'Pending', '40', '25', '1000', 'Project X', 'Description here')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Jane</td>
+                            <td>Smith</td>
+                            <td>2024-08-15</td>
+                            <td><span class="status-label pending">Pending</span></td>
+                            <td><button class="view-button" onclick="showDetails('Jane', 'Smith', '2024-08-15', 'Approved', '35', '30', '1050', 'Conference Y', 'Description here')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Emily</td>
+                            <td>Johnson</td>
+                            <td>2024-07-22</td>
+                            <td><span class="status-label pending">Pending</span></td>
+                            <td><button class="view-button" onclick="showDetails('Emily', 'Johnson', '2024-07-22', 'Rejected', '45', '20', '900', 'Workshop Z', 'Description here')">View</button></td>
+                        </tr>
+                        <!-- End example row -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Claim Details Section -->
+            <div id="details-section" class="details-section">
+                <button class="close-button" onclick="hideDetails()">×</button>
+                <h2>Lecturer Details</h2>
+                <hr />
+                <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+                <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                <p><strong>Hours Worked: </strong> <span id="detail-hours-worked"></span> Hours</p>
+                <p><strong>Hourly Rate: </strong>R <span id="detail-hourly-rate"></span></p>
+                <p><strong>Total Amount: </strong>R <span id="detail-total-amount"></span></p>
+                <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                <p><strong>Description:</strong> <span id="detail-description"></span></p>
+
+                <div class="row mb-3">
+                    <div class="col d-grid">
+                        <button class="approve-button" type="submit">Approve</button>
+                    </div>
+                </div>
+
+                <p></p>
+
+                <div class="row mb-3">
+                    <div class="col d-grid">
+                        <button class="reject-button" type="submit">Reject</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p></p>
+
+            <div class="d-flex gap-3">
+                <a class="btn btn-outline-primary rounded flex-grow-1" href="/ProgramCoordinator" role="button">Back</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Function to display claim details
+        function showDetails(firstName, lastName, dateSubmitted, status, hoursWorked, hourlyRate, totalAmount, supportingDocument, description) {
+            document.getElementById('detail-first-name').innerText = firstName;
+            document.getElementById('detail-last-name').innerText = lastName;
+            document.getElementById('detail-date-submitted').innerText = dateSubmitted;
+            document.getElementById('detail-hours-worked').innerText = hoursWorked;
+            document.getElementById('detail-hourly-rate').innerText = hourlyRate;
+            document.getElementById('detail-total-amount').innerText = totalAmount;
+            document.getElementById('detail-supporting-document').innerText = supportingDocument;
+            document.getElementById('detail-description').innerText = description;
+            document.getElementById('details-section').style.display = 'block';
+        }
+
+        // Function to hide claim details
+        function hideDetails() {
+            document.getElementById('details-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
