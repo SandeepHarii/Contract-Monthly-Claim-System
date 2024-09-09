@@ -1,0 +1,69 @@
+﻿@page
+@model SubmitClaimModel
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<div class="container">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="wrapper">
+        <h2 class="text-primary">Submit Your Claim</h2>
+        <hr />
+        <form asp-page-handler="Submit" method="post" enctype="multipart/form-data">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="ClaimDate" class="control-label">Claim Date</label>
+                <div class="input-with-icon">
+                    <input asp-for="ClaimDate" class="form-control" type="date" />
+                </div>
+                <span asp-validation-for="ClaimDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="HoursWorked" class="control-label">Hours Worked</label>
+                <div class="input-with-icon">
+                    <input asp-for="HoursWorked" class="form-control" type="number" min="0" step="0.5" placeholder="Enter hours worked" />
+                </div>
+                <span asp-validation-for="HoursWorked" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="HourlyRate" class="control-label">Hourly Rate</label>
+                <div class="input-with-icon">
+                    <input asp-for="HourlyRate" class="form-control" type="number" min="0" step="0.01" placeholder="Enter hourly rate" />
+                </div>
+                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="SupportingDocument" class="control-label">Supporting Document</label>
+                <div class="input-with-icon">
+                    <input asp-for="SupportingDocument" class="form-control-file" type="file" />
+                </div>
+                <span asp-validation-for="SupportingDocument" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="Description" class="control-label">Description</label>
+                <div class="input-with-icon">
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter a brief description of the claim"></textarea>
+                </div>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary rounded">Submit Claim</button>
+            </div>
+
+            <p></p>
+
+            <div class="d-flex gap-3">
+                <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

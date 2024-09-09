@@ -46,13 +46,14 @@ body {
     /* Icon Positioning Inside Input */
     .input-with-icon .bx {
         position: absolute;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
+        right: 10px; /* Adjust this value if needed */
+        top: 50%; /* Center the icon vertically */
+        transform: translateY(-50%); /* Center the icon vertically */
         font-size: 20px;
         color: #6c757d; /* Light Grey Icon Color */
         pointer-events: none; /* Prevent icon from blocking input interaction */
     }
+
 
 /* Remember Me and Forgot Password Section */
 .remember-forgot {
