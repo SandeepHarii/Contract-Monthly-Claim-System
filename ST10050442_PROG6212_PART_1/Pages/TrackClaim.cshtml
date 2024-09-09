@@ -1,0 +1,130 @@
+﻿@page
+@model TrackClaimModel
+@{
+    ViewData["Title"] = "TrackClaim";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Claims</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper">
+            <h2 class="text-primary">Track Your Claims</h2>
+            <hr />
+            <!-- Claim Table -->
+            <div class="claim-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Date Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Example row, repeat this block for each claim -->
+                        <tr>
+                            <td>12345</td>
+                            <td>2024-09-01</td>
+                            <td><button class="view-button" onclick="showDetails('12345', 'Pending', '2024-09-01', '')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>67890</td>
+                            <td>2024-08-15</td>
+                            <td><button class="view-button" onclick="showDetails('67890', 'Approved', '2024-08-15', '2024-08-20')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>54321</td>
+                            <td>2024-07-22</td>
+                            <td><button class="view-button" onclick="showDetails('54321', 'Rejected', '2024-07-22', '')">View</button></td>
+                        </tr>
+                        <!-- End example row -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Claim Details Section -->
+            <div id="details-section" class="details-section">
+                <button class="close-button" onclick="hideDetails()">×</button>
+                <h2>Claim Details</h2>
+                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
+                <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
+                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                <p><strong>Date Approved:</strong> <span id="detail-date-approved"></span></p>
+            </div>
+
+            <p></p>
+
+            <!-- New Tracking Section -->
+            <div class="track-system">
+                <h2 class="text-primary">Track Your Claims - Detailed View</h2>
+                <div class="table-container">
+                    <table class="track-table">
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Status</th>
+                                <th>Date Submitted</th>
+                                <th>Date Approved</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Example row, repeat this block for each claim -->
+                            <tr>
+                                <td>12345</td>
+                                <td class="status-label pending">Pending</td>
+                                <td>2024-09-01</td>
+                                <td>N/A</td>
+                            </tr>
+                            <tr>
+                                <td>67890</td>
+                                <td class="status-label approved">Approved</td>
+                                <td>2024-08-15</td>
+                                <td>2024-08-20</td>
+                            </tr>
+                            <tr>
+                                <td>54321</td>
+                                <td class="status-label rejected">Rejected</td>
+                                <td>2024-07-22</td>
+                                <td>N/A</td>
+                            </tr>
+                            <!-- End example row -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p></p>
+
+            <div class="d-flex gap-3">
+                <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Function to display claim details
+        function showDetails(claimID, status, dateSubmitted, dateApproved) {
+            document.getElementById('detail-claim-id').innerText = claimID;
+            document.getElementById('detail-status').innerText = status;
+            document.getElementById('detail-status').className = 'status-label ' + status.toLowerCase(); // Set status color
+            document.getElementById('detail-date-submitted').innerText = dateSubmitted;
+            document.getElementById('detail-date-approved').innerText = dateApproved || 'N/A'; // Show 'N/A' if not approved
+            document.getElementById('details-section').style.display = 'block';
+        }
+
+        // Function to hide claim details
+        function hideDetails() {
+            document.getElementById('details-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
