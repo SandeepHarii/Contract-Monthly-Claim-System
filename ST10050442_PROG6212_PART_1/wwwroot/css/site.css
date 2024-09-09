@@ -9,7 +9,7 @@
 
 body {
     margin-bottom: 60px;
-    background: url('../img/greybg.jpg') no-repeat; /* Your background image */
+    background: url('../img/greybg.jpg') no-repeat; /* Background image */
     background-size: cover;
     background-position: center;
     color: #343a40; /* Dark Grey Text */
@@ -158,11 +158,13 @@ html {
 .hero h1 {
     font-size: 3rem;
     margin-bottom: 20px;
+    color: #001f3f; /* Navy Blue Text */
 }
 
 .hero p {
     font-size: 1.25rem;
     margin-bottom: 20px; /* Reduced space below the paragraph */
+    color: #001f3f; /* Navy Blue Text */
 }
 
 .hero a.btn-primary {
@@ -189,35 +191,133 @@ html {
 }
 
 .card {
-    background: #fff; /* White */
-    border: 2px solid rgba(0, 0, 0, 0.1);
+    background: #ffffff; /* White */
+    border: 2px solid rgba(0, 31, 63, 0.2); /* Light border with navy tint */
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 300px;
     padding: 20px;
     text-align: center;
+    color: #343a40; /* Dark Grey Text */
 }
 
 .card-icon {
     margin-bottom: 20px;
+    color: #001f3f; /* Navy Blue Icon Color */
+    font-size: 2.5rem;
 }
 
 .card-content h2 {
     font-size: 1.5rem;
     margin-bottom: 10px;
+    color: #001f3f; /* Navy Blue Text */
 }
 
 .card-content p {
     font-size: 1rem;
     margin-bottom: 20px;
+    color: #343a40; /* Dark Grey Text */
 }
 
 .card-content a.btn-outline-primary {
     color: #001f3f; /* Navy Blue */
     border-color: #001f3f; /* Navy Blue */
+    border-radius: 40px;
+    padding: 10px 20px;
+    font-size: 14px;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
 
     .card-content a.btn-outline-primary:hover {
         color: #00aaff; /* Light Blue */
         border-color: #00aaff; /* Light Blue */
+        background-color: #f4f4f4; /* Light Grey background on hover */
     }
+
+    .card-content a.btn-outline-primary:focus,
+    .card-content a.btn-outline-primary:active {
+        box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem #00aaff; /* Light Blue focus shadow */
+    }
+
+/* Container Styling */
+.container {
+    max-width: 1200px; /* Adjust as needed */
+    margin: 0 auto; /* Center container */
+    padding: 20px; /* Add some padding */
+}
+
+    .container .hero {
+        background: #ffffff; /* White background for hero section */
+        color: #001f3f; /* Navy Blue Text */
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+        .container .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #001f3f; /* Navy Blue Text */
+        }
+
+        .container .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: #343a40; /* Dark Grey Text */
+        }
+
+    .container .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .container .card {
+        background: #ffffff; /* White background */
+        border: 2px solid rgba(0, 31, 63, 0.2); /* Light border with navy tint */
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        padding: 20px;
+        text-align: center;
+        color: #343a40; /* Dark Grey Text */
+    }
+
+    .container .card-icon {
+        margin-bottom: 20px;
+        color: #001f3f; /* Navy Blue Icon Color */
+    }
+
+    .container .card-content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #001f3f; /* Navy Blue Text */
+    }
+
+    .container .card-content p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        color: #343a40; /* Dark Grey Text */
+    }
+
+    .container .card-content a.btn-outline-primary {
+        color: #001f3f; /* Navy Blue */
+        border-color: #001f3f; /* Navy Blue */
+        border-radius: 40px;
+        padding: 10px 20px;
+        font-size: 14px;
+        transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+        .container .card-content a.btn-outline-primary:hover {
+            color: #00aaff; /* Light Blue */
+            border-color: #00aaff; /* Light Blue */
+            background-color: #f4f4f4; /* Light Grey background on hover */
+        }
+
+        .container .card-content a.btn-outline-primary:focus,
+        .container .card-content a.btn-outline-primary:active {
+            box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem #00aaff; /* Light Blue focus shadow */
+        }
