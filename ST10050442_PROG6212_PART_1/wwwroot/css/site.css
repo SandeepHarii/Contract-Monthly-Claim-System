@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    margin-bottom: 60px;
+    background: url('../img/greybg.jpg') no-repeat; /* Your background image */
+    background-size: cover;
+    background-position: center;
+    color: #343a40; /* Dark Grey Text */
+}
+
+/* Centered Wrapper */
+.wrapper {
+    width: 420px;
+    background: #ffffff; /* White background */
+    border: 2px solid rgba(0, 31, 63, 0.2); /* Light border with navy tint */
+    backdrop-filter: blur(20px);
+    color: #343a40; /* Dark Grey Text */
+    padding: 30px 40px;
+    border-radius: 10px;
+    margin: 60px auto; /* Center with space above */
+}
+
+/* Input Field Styles */
+.input-with-icon {
+    position: relative;
+}
+
+    .input-with-icon input {
+        width: 100%;
+        padding-right: 2.5rem; /* Space for the icon */
+        border-radius: 0.5rem; /* Rounded border */
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+        font-size: 14px;
+        color: #343a40; /* Dark Grey Text */
+        background: #fff; /* White input background */
+    }
+
+    /* Icon Positioning Inside Input */
+    .input-with-icon .bx {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #6c757d; /* Light Grey Icon Color */
+        pointer-events: none; /* Prevent icon from blocking input interaction */
+    }
+
+/* Remember Me and Forgot Password Section */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+    .remember-forgot label {
+        display: flex;
+        align-items: center; /* Align checkbox and text */
+        gap: 5px; /* Space between checkbox and text */
+        margin: 0; /* Remove any default margin */
+    }
+
+    .remember-forgot .form-check-input {
+        margin-right: 5px;
+    }
+
+    .remember-forgot a {
+        color: #00aaff; /* Light Blue Accent */
+        text-decoration: none;
+    }
+
+        .remember-forgot a:hover {
+            text-decoration: underline;
+        }
+
+/* Primary Button */
+.wrapper .btn.btn-primary.rounded {
+    width: 100%;
+    height: 45px;
+    background: #001f3f; /* Navy Blue */
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff; /* White Text */
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+    .wrapper .btn.btn-primary.rounded:hover {
+        background: #00aaff; /* Light Blue Hover */
+    }
+
+/* Register Link Styling */
+.wrapper .register-link {
+    font-size: 14.5px;
+    text-align: center;
+    margin: 20px 0 15px;
+}
+
+.register-link p a {
+    color: #28a745; /* Green Accent */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .register-link p a:hover {
+        text-decoration: underline;
+    }
+
+/* Focus Styles */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem #00aaff; /* Light Blue focus shadow */
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Hero Section */
+.hero {
+    background: url('../img/hero-bg.jpg') no-repeat center center;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0; /* Adjusted padding for less vertical space */
+    margin-bottom: 20px; /* Reduced space below hero section */
+}
+
+.hero-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 20px; /* Reduced space below the paragraph */
+}
+
+.hero a.btn-primary {
+    background-color: #001f3f; /* Navy Blue */
+    border-color: #001f3f; /* Navy Blue */
+}
+
+    .hero a.btn-primary:hover {
+        background-color: #00aaff; /* Light Blue */
+        border-color: #00aaff; /* Light Blue */
+    }
+
+/* Feature Cards */
+.features {
+    padding: 30px 0; /* Adjusted padding for less vertical space */
+    background-color: #f4f4f4; /* Light Grey */
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #fff; /* White */
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card-icon {
+    margin-bottom: 20px;
+}
+
+.card-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.card-content a.btn-outline-primary {
+    color: #001f3f; /* Navy Blue */
+    border-color: #001f3f; /* Navy Blue */
+}
+
+    .card-content a.btn-outline-primary:hover {
+        color: #00aaff; /* Light Blue */
+        border-color: #00aaff; /* Light Blue */
+    }
