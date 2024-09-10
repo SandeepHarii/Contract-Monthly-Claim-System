@@ -9,23 +9,30 @@
 
 body {
     margin-bottom: 60px;
-    background: url('../img/greybg.jpg') no-repeat center center; /* Background image */
-    background-size: cover;
+    background: #E0F7F6; /* Lightened the background for a cleaner look */
     color: #343a40; /* Dark Grey Text */
 }
 
 /* Centered Wrapper */
 .wrapper {
-    max-width: 700px; /* Increased width for more space */
-    width: 80%; /* Takes up 80% of the available space */
-    background: #ffffff; /* White background */
-    border: 2px solid rgba(0, 31, 63, 0.2); /* Light border with navy tint */
+    max-width: 700px;
+    width: 80%;
+    background: #ffffff;
+    border: 2px solid rgba(0, 31, 63, 0.2);
     backdrop-filter: blur(20px);
-    color: #343a40; /* Dark Grey Text */
-    padding: 50px 60px; /* Increased padding for more space inside */
+    color: #343a40;
+    padding: 50px 60px;
     border-radius: 10px;
-    margin: 50px auto; /* Space above and below, auto centers the wrapper */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow for depth */
+    margin: 30px auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles specific to the PM Claim Review page wrapper */
+.pm-claim-review-wrapper {
+    max-width: 1000px;
+    width: 90%;
+    padding: 60px 70px;
+    margin: 60px auto;
 }
 
 /* Input Field Styles */
@@ -51,7 +58,7 @@ body {
         top: 50%;
         transform: translateY(-50%);
         font-size: 20px;
-        color: #6c757d; /* Light Grey Icon */
+        color: #6c757d;
     }
 
 /* Remember Me and Forgot Password Section */
@@ -64,7 +71,7 @@ body {
 }
 
     .remember-forgot a {
-        color: #00aaff; /* Light Blue Accent */
+        color: #00aaff;
         text-decoration: none;
     }
 
@@ -76,7 +83,7 @@ body {
 .wrapper .btn.btn-primary.rounded {
     width: 100%;
     height: 45px;
-    background: #001f3f; /* Navy Blue */
+    background: #001f3f;
     border: none;
     border-radius: 40px;
     box-shadow: 0 0 10px rgba(0, 0, 0, .1);
@@ -89,12 +96,27 @@ body {
 }
 
     .wrapper .btn.btn-primary.rounded:hover {
-        background: #00aaff; /* Light Blue */
+        background: #00aaff;
+    }
+
+/* Button styling for View */
+.btn-view {
+    background-color: #001f3f; /* Navy Blue */
+    color: #ffffff; /* White text */
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+    .btn-view:hover {
+        background-color: #003366; /* Slightly lighter navy blue on hover */
     }
 
 /* Register Link */
 .register-link p a {
-    color: #28a745; /* Green Accent */
+    color: #28a745;
     text-decoration: none;
     font-weight: 600;
 }
@@ -117,18 +139,17 @@ body {
     background: url('../img/hero-bg.jpg') no-repeat center center;
     background-size: cover;
     background-color: white;
-    color: #ffffff;
     text-align: center;
     padding: 40px 0;
     margin-bottom: 30px;
-    border-radius: 15px; /* Add rounded borders */
-    overflow: hidden; /* Ensure content doesn't overflow the rounded corners */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add subtle shadow for depth */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
     .hero h1,
     .hero p {
-        color: #001f3f; /* Navy Blue Text */
+        color: #001f3f;
     }
 
     .hero a.btn-primary {
@@ -144,7 +165,7 @@ body {
 /* Feature Cards */
 .features {
     padding: 40px 0;
-    background-color: #f4f4f4; /* Light Grey */
+    background-color: #f4f4f4;
 }
 
 .card-container {
@@ -168,14 +189,14 @@ body {
 
 .card-icon {
     margin-bottom: 20px;
-    color: #001f3f; /* Navy Blue */
+    color: #001f3f;
     font-size: 2.5rem;
 }
 
 .card-content h2 {
     font-size: 1.5rem;
     margin-bottom: 15px;
-    color: #001f3f; /* Navy Blue */
+    color: #001f3f;
 }
 
 .card-content p {
@@ -228,47 +249,47 @@ table {
 .claim-table th,
 .claim-table td {
     border: 1px solid #ddd;
-    padding: 12px; /* Increased padding for table cells */
+    padding: 12px;
     text-align: left;
 }
 
 .claim-table .view-button {
-    background-color: #001f3f; /* Navy Blue */
+    background-color: #001f3f;
     border: none;
     color: white;
-    padding: 8px 15px; /* Increased padding for buttons */
+    padding: 8px 15px;
     text-align: center;
     text-decoration: none;
     display: inline-block;
     font-size: 14px;
-    margin: 5px 2px; /* Space around the buttons */
+    margin: 5px 2px;
     cursor: pointer;
     border-radius: 5px;
     transition: background 0.3s ease;
 }
 
     .claim-table .view-button:hover {
-        background-color: #00aaff; /* Light Blue Hover */
+        background-color: #00aaff;
     }
 
 /* Claim Details Section */
 .details-section {
-    display: none; /* Hidden by default */
+    display: none;
     flex-direction: column;
-    gap: 15px; /* Space between detail items */
-    background-color: #f9f9f9; /* Light Grey */
+    gap: 15px;
+    background-color: #f9f9f9;
     border: 1px solid #ddd;
-    padding: 20px; /* Increased padding for details section */
+    padding: 20px;
     border-radius: 8px;
-    margin-top: 20px; /* Space above the details section */
-    position: relative; /* Position relative for positioning the close button */
+    margin-top: 20px;
+    position: relative;
 }
 
     .details-section .close-button {
-        background: none; /* Remove background */
+        background: none;
         border: none;
-        color: #001f3f; /* Navy Blue */
-        font-size: 24px; /* Larger font size for the X */
+        color: #001f3f;
+        font-size: 24px;
         position: absolute;
         top: 10px;
         right: 10px;
@@ -277,103 +298,111 @@ table {
     }
 
         .details-section .close-button:hover {
-            color: #00aaff; /* Light Blue Hover */
+            color: #00aaff;
         }
 
 /* Status Labels */
 .status-label {
-    padding: 4px 8px; /* Padding inside the status label */
-    border-radius: 5px; /* Rounded corners */
+    padding: 4px 8px;
+    border-radius: 5px;
     font-weight: bold;
+    display: inline-block; /* Ensures the label doesn't stretch */
+    white-space: nowrap; /* Prevents line breaks */
 }
 
     .status-label.pending {
-        background-color: orange; /* Orange for Pending */
+        background-color: orange;
         color: white;
     }
 
     .status-label.approved {
-        background-color: green; /* Green for Approved */
+        background-color: green;
         color: white;
     }
 
     .status-label.rejected {
-        background-color: red; /* Red for Rejected */
+        background-color: red;
         color: white;
     }
 
 /* Track System Table */
 .track-system {
-    margin-top: 30px; /* Adjust this to control space above the entire tracking system */
-    padding: 20px; /* Add some padding around the tracking system */
-    background-color: #ffffff; /* White background to highlight the section */
-    border: 1px solid #ddd; /* Light border around the tracking system */
-    border-radius: 8px; /* Rounded corners for a softer look */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .track-table {
     width: 100%;
-    border-collapse: collapse; /* Collapse borders to avoid double borders */
-    border: 2px solid #001f3f; /* Thicker outside border in Navy Blue */
+    border-collapse: collapse;
+    border: 2px solid #001f3f;
 }
 
     .track-table thead {
-        margin-bottom: 10px; /* Reduces space below the thead element */
+        margin-bottom: 10px;
     }
 
     .track-table th {
-        padding: 12px 15px; /* Increased padding for better spacing */
-        font-size: 16px; /* Larger font size for better readability */
-        background-color: #f0f0f0; /* Light grey background for headers */
-        border-bottom: 2px solid #001f3f; /* Navy Blue border under headers for visibility */
-        text-align: left; /* Align text to the left */
+        padding: 12px 15px;
+        font-size: 16px;
+        background-color: #f0f0f0;
+        border-bottom: 2px solid #001f3f;
+        text-align: left;
     }
 
     .track-table td {
-        padding: 12px 15px; /* Consistent padding for cells */
-        border-bottom: 1px solid #ddd; /* Subtle border for rows */
-        text-align: left; /* Align text to the left */
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
     }
 
     .track-table tr:nth-child(even) {
-        background-color: #f4f4f4; /* Light Grey for alternate rows */
+        background-color: #f4f4f4;
     }
+
 /* Approve and Reject Buttons */
-.approve-button {
-    background-color: #28a745; /* Green for Approve */
-    border: none;
-    color: white;
-    padding: 10px 15px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 5px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s ease;
+.button-container {
+    display: flex;
+    gap: 20px; /* Reduced gap between the buttons */
+    margin-top: 15px; /* Adds some space above the container */
+    justify-content: flex-end; /* Align buttons to the right */
 }
 
-    .approve-button:hover {
-        background-color: #218838; /* Darker Green Hover */
-    }
+.approve-button {
+    width: 120px; /* Fixed width */
+    background-color: #28a745;
+    border: none;
+    color: white;
+    padding: 10px 15px; /* Increased padding for height */
+    border-radius: 4px; /* Slightly smaller border radius */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px; /* Smaller font size */
+    text-align: center; /* Center text */
+    display: inline-block; /* Ensure it does not take extra space */
+}
 
 .reject-button {
-    background-color: #dc3545; /* Red for Reject */
+    width: 120px; /* Fixed width */
+    background-color: #dc3545;
     border: none;
     color: white;
-    padding: 10px 15px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 5px;
+    padding: 10px 15px; /* Increased padding for height */
+    border-radius: 4px; /* Slightly smaller border radius */
     cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s ease;
+    transition: background-color 0.3s ease;
+    font-size: 14px; /* Smaller font size */
+    text-align: center; /* Center text */
+    display: inline-block; /* Ensure it does not take extra space */
 }
 
-    .reject-button:hover {
-        background-color: #c82333; /* Darker Red Hover */
-    }
+.approve-button:hover {
+    background-color: #218838;
+}
+
+.reject-button:hover {
+    background-color: #c82333;
+}

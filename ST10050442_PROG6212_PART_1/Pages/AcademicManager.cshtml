@@ -1,6 +1,33 @@
 ﻿@page
 @model ST10050442_PROG6212_PART_1.Pages.AcademicManagerModel
 @{
+
+    ViewData["Title"] = "Academic Manager";
+
 }
 
-<h2>Academic Manager</h2>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome, Academic Manager</h1>
+        <p>Review and manage claims from lecturers and program coodinators.</p>
+    </div>
+</section>
+
+<!-- Feature Section -->
+<div class="container">
+    <div class="card-container">
+        <!-- Feature 1: Review Claims -->
+        <div class="card">
+            <div class="card-icon">
+                <i class="bx bx-check-circle"></i>
+            </div>
+            <div class="card-content">
+                <h2>Review Claims</h2>
+                <p>Access and review all submitted claims from lecturers and program coordinators.</p>
+                <a href="./PMClaimReview" class="btn btn-outline-primary rounded">Review Claims</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -15,56 +15,10 @@
 <body>
     <div class="container">
         <div class="wrapper">
-            <h2 class="text-primary">Track Your Claims</h2>
-            <hr />
             <!-- Claim Table -->
             <div class="claim-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Claim ID</th>
-                            <th>Date Submitted</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Example row, repeat this block for each claim -->
-                        <tr>
-                            <td>12345</td>
-                            <td>2024-09-01</td>
-                            <td><button class="view-button" onclick="showDetails('12345', 'Pending', '2024-09-01', '')">View</button></td>
-                        </tr>
-                        <tr>
-                            <td>67890</td>
-                            <td>2024-08-15</td>
-                            <td><button class="view-button" onclick="showDetails('67890', 'Approved', '2024-08-15', '2024-08-20')">View</button></td>
-                        </tr>
-                        <tr>
-                            <td>54321</td>
-                            <td>2024-07-22</td>
-                            <td><button class="view-button" onclick="showDetails('54321', 'Rejected', '2024-07-22', '')">View</button></td>
-                        </tr>
-                        <!-- End example row -->
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Claim Details Section -->
-            <div id="details-section" class="details-section">
-                <button class="close-button" onclick="hideDetails()">×</button>
-                <h2>Claim Details</h2>
+                <h2 class="text-primary">Track Your Claims</h2>
                 <hr />
-                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
-                <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
-                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
-                <p><strong>Date Approved:</strong> <span id="detail-date-approved"></span></p>
-            </div>
-
-            <p></p>
-
-            <!-- New Tracking Section -->
-            <div class="track-system">
-                <h2 class="text-primary">Track Your Claims - Detailed View</h2>
                 <div class="table-container">
                     <table class="track-table">
                         <thead>
@@ -73,52 +27,81 @@
                                 <th>Status</th>
                                 <th>Date Submitted</th>
                                 <th>Date Approved</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Example row, repeat this block for each claim -->
                             <tr>
                                 <td>12345</td>
-                                <td class="status-label pending">Pending</td>
+                                <td><span class="status-label pending">Pending</span></td>
                                 <td>2024-09-01</td>
                                 <td>N/A</td>
+                                <td>
+                                    <button class="btn-view" onclick="showDetails('12345', 'John', 'Doe', 'Pending', '2024-09-01', 'N/A', 8, 100, 800, 'Document1.pdf', 'Claim pending for approval')">View</button>
+                                </td>
                             </tr>
                             <tr>
                                 <td>67890</td>
-                                <td class="status-label approved">Approved</td>
+                                <td><span class="status-label approved">Approved</span></td>
                                 <td>2024-08-15</td>
                                 <td>2024-08-20</td>
+                                <td>
+                                    <button class="btn-view" onclick="showDetails('67890', 'Jane', 'Smith', 'Approved', '2024-08-15', '2024-08-20', 10, 120, 1200, 'Document2.pdf', 'Claim approved successfully')">View</button>
+                                </td>
                             </tr>
                             <tr>
                                 <td>54321</td>
-                                <td class="status-label rejected">Rejected</td>
+                                <td><span class="status-label rejected">Rejected</span></td>
                                 <td>2024-07-22</td>
                                 <td>N/A</td>
+                                <td>
+                                    <button class="btn-view" onclick="showDetails('54321', 'Michael', 'Brown', 'Rejected', '2024-07-22', 'N/A', 5, 150, 750, 'Document3.pdf', 'Claim rejected due to missing info')">View</button>
+                                </td>
                             </tr>
-                            <!-- End example row -->
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <p></p>
+            <!-- Claim Details Section -->
+            <div id="details-section" class="details-section" style="display: none;">
+                <button class="close-button" onclick="hideDetails()">×</button>
+                <h2>Claim Details</h2>
+                <hr />
+                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
+                <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+                <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+                <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+                <p><strong>Hourly Rate:</strong> R<span id="detail-hourly-rate"></span></p>
+                <p><strong>Total Amount:</strong> R<span id="detail-total-amount"></span></p>
+                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                <p><strong>Date Approved:</strong> <span id="detail-date-approved"></span></p>
+                <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
+                <p><strong>Description:</strong> <span id="detail-description"></span></p>
+            </div>
 
             <div class="d-flex gap-3">
                 <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
             </div>
-
         </div>
-
     </div>
 
     <script>
         // Function to display claim details
-        function showDetails(claimID, status, dateSubmitted, dateApproved) {
+        function showDetails(claimID, firstName, lastName, status, dateSubmitted, dateApproved, hoursWorked, hourlyRate, totalAmount, supportingDocument, description) {
             document.getElementById('detail-claim-id').innerText = claimID;
+            document.getElementById('detail-first-name').innerText = firstName;
+            document.getElementById('detail-last-name').innerText = lastName;
             document.getElementById('detail-status').innerText = status;
             document.getElementById('detail-status').className = 'status-label ' + status.toLowerCase(); // Set status color
+            document.getElementById('detail-hours-worked').innerText = hoursWorked;
+            document.getElementById('detail-hourly-rate').innerText = hourlyRate.toFixed(2);
+            document.getElementById('detail-total-amount').innerText = totalAmount.toFixed(2);
             document.getElementById('detail-date-submitted').innerText = dateSubmitted;
             document.getElementById('detail-date-approved').innerText = dateApproved || 'N/A'; // Show 'N/A' if not approved
+            document.getElementById('detail-supporting-document').innerText = supportingDocument;
+            document.getElementById('detail-description').innerText = description;
             document.getElementById('details-section').style.display = 'block';
         }
 

@@ -42,14 +42,14 @@
                             <td>Jane</td>
                             <td>Smith</td>
                             <td>2024-08-15</td>
-                            <td><span class="status-label pending">Pending</span></td>
+                            <td><span class="status-label approved">Approved</span></td>
                             <td><button class="view-button" onclick="showDetails('Jane', 'Smith', '2024-08-15', 'Approved', '35', '30', '1050', 'Conference Y', 'Description here')">View</button></td>
                         </tr>
                         <tr>
                             <td>Emily</td>
                             <td>Johnson</td>
                             <td>2024-07-22</td>
-                            <td><span class="status-label pending">Pending</span></td>
+                            <td><span class="status-label rejected">Rejected</span></td>
                             <td><button class="view-button" onclick="showDetails('Emily', 'Johnson', '2024-07-22', 'Rejected', '45', '20', '900', 'Workshop Z', 'Description here')">View</button></td>
                         </tr>
                         <!-- End example row -->
@@ -59,30 +59,23 @@
 
             <!-- Claim Details Section -->
             <div id="details-section" class="details-section">
-                <button class="close-button" onclick="hideDetails()">×</button>
-                <h2>Lecturer Details</h2>
+                <button class="close-button" type="button" onclick="hideDetails()" aria-label="Close details">×</button>
+                <h2>Claim Details</h2>
                 <hr />
+                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
                 <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
                 <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
                 <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
-                <p><strong>Hours Worked: </strong> <span id="detail-hours-worked"></span> Hours</p>
-                <p><strong>Hourly Rate: </strong>R <span id="detail-hourly-rate"></span></p>
-                <p><strong>Total Amount: </strong>R <span id="detail-total-amount"></span></p>
+                <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+                <p><strong>Hourly Rate:</strong> R <span id="detail-hourly-rate"></span></p>
+                <p><strong>Total Amount:</strong> R <span id="detail-total-amount"></span></p>
                 <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
                 <p><strong>Description:</strong> <span id="detail-description"></span></p>
 
-                <div class="row mb-3">
-                    <div class="col d-grid">
-                        <button class="approve-button" type="submit">Approve</button>
-                    </div>
-                </div>
-
-                <p></p>
-
-                <div class="row mb-3">
-                    <div class="col d-grid">
-                        <button class="reject-button" type="submit">Reject</button>
-                    </div>
+                <div class="button-container">
+                    <button class="approve-button" onclick="confirmAction('approve')" type="button">Approve</button>
+                    <button class="reject-button" onclick="confirmAction('reject')" type="button">Reject</button>
                 </div>
 
             </div>
@@ -92,14 +85,13 @@
             <div class="d-flex gap-3">
                 <a class="btn btn-outline-primary rounded flex-grow-1" href="/ProgramCoordinator" role="button">Back</a>
             </div>
-
         </div>
-
     </div>
 
     <script>
         // Function to display claim details
         function showDetails(firstName, lastName, dateSubmitted, status, hoursWorked, hourlyRate, totalAmount, supportingDocument, description) {
+            document.getElementById('detail-claim-id').innerText = 'Not Available'; // Placeholder for Claim ID
             document.getElementById('detail-first-name').innerText = firstName;
             document.getElementById('detail-last-name').innerText = lastName;
             document.getElementById('detail-date-submitted').innerText = dateSubmitted;
@@ -108,6 +100,11 @@
             document.getElementById('detail-total-amount').innerText = totalAmount;
             document.getElementById('detail-supporting-document').innerText = supportingDocument;
             document.getElementById('detail-description').innerText = description;
+
+            var statusElement = document.getElementById('detail-status');
+            statusElement.innerText = status;
+            statusElement.className = 'status-label ' + (status.toLowerCase() === 'approved' ? 'approved' : status.toLowerCase() === 'rejected' ? 'rejected' : 'pending');
+
             document.getElementById('details-section').style.display = 'block';
         }
 
