@@ -1,88 +1,85 @@
-﻿@page
-@model ST10050442_PROG6212_PART_1.Pages.SubmitClaimModel
-@{
-    ViewData["Title"] = "Submit Claim";
+﻿    @page
+    @model ST10050442_PROG6212_PART_1.Pages.SubmitClaimModel
+    @{
+        ViewData["Title"] = "Submit Claim";
+    }
 
-    // Get StaffID from session
-    var StaffID = HttpContext.Session.GetString("StaffID");
-}
+    <div class="container">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="wrapper">
+            <h2 class="text-primary">Submit Your Claim</h2>
+            <hr />
+            <form asp-page-handler="Submit" method="post" enctype="multipart/form-data">
 
-<div class="container">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <div class="wrapper">
-        <h2 class="text-primary">Submit Your Claim</h2>
-        <hr />
-        <form asp-page-handler="Submit" method="post" enctype="multipart/form-data">
-
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.StaffID" class="control-label">Staff ID</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.StaffID" class="form-control" type="number" min="0" step="0.5"  value="@StaffID" readonly />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.StaffID" class="control-label">Staff ID</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.StaffID" class="form-control" type="number" min="0" step="0.5" placeholder="Enter Staff ID" />
+                    </div>
+                    <span asp-validation-for="Claim.StaffID" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.StaffID" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.SubmissionDate" class="control-label">Submission Date</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.SubmissionDate" class="form-control" type="date" />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.SubmissionDate" class="control-label">Submission Date</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.SubmissionDate" class="form-control" type="date" />
+                    </div>
+                    <span asp-validation-for="Claim.SubmissionDate" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.SubmissionDate" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.HoursWorked" class="control-label">Hours Worked</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.HoursWorked" class="form-control" type="number" min="0" step="0.5" placeholder="Enter hours worked" />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.HoursWorked" class="control-label">Hours Worked</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.HoursWorked" class="form-control" type="number" min="0" step="0.5" placeholder="Enter hours worked" />
+                    </div>
+                    <span asp-validation-for="Claim.HoursWorked" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.HoursWorked" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.HourlyRate" class="control-label">Hourly Rate</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.HourlyRate" class="form-control" type="number" min="0" step="0.01" placeholder="Enter hourly rate" />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.HourlyRate" class="control-label">Hourly Rate</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.HourlyRate" class="form-control" type="number" min="0" step="0.01" placeholder="Enter hourly rate" />
+                    </div>
+                    <span asp-validation-for="Claim.HourlyRate" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.HourlyRate" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.TotalAmount" class="control-label">Total Amount</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.TotalAmount" class="form-control" type="number" min="0" step="0.01" placeholder="Enter Total Amount" />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.TotalAmount" class="control-label">Total Amount</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.TotalAmount" class="form-control" type="number" min="0" step="0.01" placeholder="Enter Total Amount" />
+                    </div>
+                    <span asp-validation-for="Claim.TotalAmount" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.TotalAmount" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.SupportingDocument" class="control-label">Supporting Document</label>
-                <div class="input-with-icon">
-                    <input asp-for="Claim.SupportingDocument" class="form-control-file" type="file" />
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.SupportingDocument" class="control-label">Supporting Document</label>
+                    <div class="input-with-icon">
+                        <input asp-for="Claim.SupportingDocument" class="form-control-file" type="file" />
+                    </div>
+                    <span asp-validation-for="Claim.SupportingDocument" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.SupportingDocument" class="text-danger"></span>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 20px;">
-                <label asp-for="Claim.Description" class="control-label">Description</label>
-                <div class="input-with-icon">
-                    <textarea asp-for="Claim.Description" class="form-control" rows="4" placeholder="Enter a brief description of the claim"></textarea>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label asp-for="Claim.Description" class="control-label">Description</label>
+                    <div class="input-with-icon">
+                        <textarea asp-for="Claim.Description" class="form-control" rows="4" placeholder="Enter a brief description of the claim"></textarea>
+                    </div>
+                    <span asp-validation-for="Claim.Description" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Claim.Description" class="text-danger"></span>
-            </div>
 
-            <div class="form-group">
-                <button type="submit" class="btn btn-primary rounded">Submit Claim</button>
-            </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary rounded">Submit Claim</button>
+                </div>
 
-            <p></p>
+                <p></p>
 
-            <div class="d-flex gap-3">
-                <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Cancel</a>
-            </div>
-        </form>
+                <div class="d-flex gap-3">
+                    <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }

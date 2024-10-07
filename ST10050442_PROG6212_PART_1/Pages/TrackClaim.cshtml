@@ -31,25 +31,33 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var claim in Model.Claims)
-                            {
-                                <tr>
-                                    <td>@claim.ClaimID</td>
-                                    <td><span class="status-label @(claim.Status?.ToLower())">@claim.Status</span></td>
-                                    <td>@claim.SubmissionDate.ToString("yyyy-MM-dd")</td>
-                                    <td>@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
-                                    <td>
-                                        <button class="view-button"
-                                                onclick="showDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName',
-                                                                      '@claim.Status', '@claim.SubmissionDate.ToString("yyyy-MM-dd")',
-                                                                      '@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")',
-                                                                      @claim.HoursWorked, @claim.HourlyRate, @claim.TotalAmount,
-                                                                      '@claim.SupportingDocument', '@claim.Description')">
-                                            View
-                                        </button>
-                                    </td>
-                                </tr>
-                            }
+                            <tr>
+                                <td>12345</td>
+                                <td><span class="status-label pending">Pending</span></td>
+                                <td>2024-09-01</td>
+                                <td>N/A</td>
+                                <td>
+                                    <button class="view-button" onclick="showDetails('12345', 'John', 'Doe', 'Pending', '2024-09-01', 'N/A', 8, 100, 800, 'Document1.pdf', 'Claim pending for approval')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>67890</td>
+                                <td><span class="status-label approved">Approved</span></td>
+                                <td>2024-08-15</td>
+                                <td>2024-08-20</td>
+                                <td>
+                                    <button class="view-button" onclick="showDetails('67890', 'Jane', 'Smith', 'Approved', '2024-08-15', '2024-08-20', 10, 120, 1200, 'Document2.pdf', 'Claim approved successfully')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>54321</td>
+                                <td><span class="status-label rejected">Rejected</span></td>
+                                <td>2024-07-22</td>
+                                <td>N/A</td>
+                                <td>
+                                    <button class="view-button" onclick="showDetails('54321', 'Michael', 'Brown', 'Rejected', '2024-07-22', 'N/A', 5, 150, 750, 'Document3.pdf', 'Claim rejected due to missing info')">View</button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -83,10 +91,7 @@
                 <p><strong>Description:</strong> <span id="detail-description"></span></p>
             </div>
 
-            <!-- Button Example to show details 
-            <button class="view-button" onclick="showDetails('123', 'John', 'Doe', 'Approved', '2024-10-01', '2024-10-02', 40, 15.00, 600.00, 'document.pdf', 'Worked on project A.')">
-                View Details
-            </button> -->
+            <p></p>
 
             <div class="d-flex gap-3">
                 <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>

@@ -15,6 +15,13 @@
         <!-- Registration Form -->
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
 
+            <!-- Staff ID Field with Icon -->
+            <div class="input-with-icon mb-3">
+                <input class="form-control" asp-for="Input.StaffID" placeholder="Staff ID" />
+                <i class="bx bx-id-card"></i> <!-- Staff ID Icon -->
+                <span asp-validation-for="Input.StaffID" class="text-danger"></span>
+            </div>
+
             <!-- First Name Field with Icon -->
             <div class="input-with-icon mb-3">
                 <input class="form-control" asp-for="Input.FirstName" placeholder="First Name" />
@@ -52,14 +59,14 @@
 
             <!-- Password Field with Icon -->
             <div class="input-with-icon mb-3">
-                <input class="form-control" asp-for="Input.Password" placeholder="Password" type="password" />
+                <input class="form-control" asp-for="Input.Password" placeholder="Password" />
                 <i class="bx bx-lock-alt"></i> <!-- Lock Icon -->
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
 
             <!-- Confirm Password Field with Icon -->
             <div class="input-with-icon mb-4">
-                <input class="form-control" asp-for="Input.ConfirmPassword" placeholder="Confirm Password" type="password" />
+                <input class="form-control" asp-for="Input.ConfirmPassword" placeholder="Confirm Password" />
                 <i class="bx bx-lock-alt"></i> <!-- Lock Icon -->
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>

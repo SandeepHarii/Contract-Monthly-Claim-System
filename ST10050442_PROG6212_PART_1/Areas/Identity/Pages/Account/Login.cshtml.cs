@@ -80,9 +80,6 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                     var user = await _userManager.FindByEmailAsync(Input.Email);
                     if (user != null)
                     {
-                        // Set StaffID in session
-                        HttpContext.Session.SetString("StaffID", user.StaffID.ToString());
-
                         // Check the user's role
                         if (await _userManager.IsInRoleAsync(user, "Lecturer"))
                         {

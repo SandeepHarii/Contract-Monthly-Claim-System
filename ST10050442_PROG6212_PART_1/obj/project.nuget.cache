@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "PKhv0QmoMDk=",
+  "dgSpecHash": "hLX1gd+CSpc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
+  "projectFilePath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - ClaimsGettingStoredInDB\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Sande\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\Sande\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

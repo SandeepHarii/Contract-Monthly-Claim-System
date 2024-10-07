@@ -18,7 +18,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
-using System.Data.SqlClient;
 using ST10050442_PROG6212_PART_1.Models;
 
 namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
@@ -47,17 +46,33 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             _emailSender = emailSender;
         }
 
+        /// <summary>
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
+        /// </summary>
         [BindProperty]
         public InputModel Input { get; set; }
 
+        /// <summary>
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
+        /// </summary>
         public string ReturnUrl { get; set; }
 
+        /// <summary>
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
+        /// </summary>
         public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
+        /// <summary>
+        ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+        ///     directly from your code. This API may change or be removed in future releases.
+        /// </summary>
         public class InputModel
         {
             [Required]
-            public int StaffID { get; set; } // This will be auto-generated
+            public int StaffID { get; set; }
 
             [Required]
             public string FirstName { get; set; }
@@ -73,20 +88,33 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             [Display(Name = "EmailAddress")]
             public string EmailAddress { get; set; }
 
+            /// <summary>
+            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+            ///     directly from your code. This API may change or be removed in future releases.
+            /// </summary>
             [Required]
             public int NQFLevel { get; set; }
 
+            /// <summary>
+            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+            ///     directly from your code. This API may change or be removed in future releases.
+            /// </summary>
             [Required]
             [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
             [DataType(DataType.Password)]
             [Display(Name = "Password")]
             public string Password { get; set; }
 
+            /// <summary>
+            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
+            ///     directly from your code. This API may change or be removed in future releases.
+            /// </summary>
             [DataType(DataType.Password)]
             [Display(Name = "Confirm password")]
             [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
             public string ConfirmPassword { get; set; }
         }
+
 
         public async Task OnGetAsync(string returnUrl = null)
         {
@@ -100,15 +128,17 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
-                var user = new ApplicationUser
+                var user = new ApplicationUser 
                 {
-                    // StaffID will be auto-generated in the database
+
+                    StaffID = Input.StaffID,
                     FirstName = Input.FirstName,
                     LastName = Input.LastName,
                     UserName = Input.EmailAddress,
                     PhoneNumber = Input.PhoneNumber,
                     Email = Input.EmailAddress,
                     NQFLevel = Input.NQFLevel,
+                        
                 };
 
                 var result = await _userManager.CreateAsync(user, Input.Password);
@@ -117,11 +147,9 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                 {
                     _logger.LogInformation("User created a new account with password.");
 
-                    // Set User Role
-                    await _userManager.AddToRoleAsync(user, "Lecturer");
+                    //Set User Role
 
-                    // Insert lecturer details into the Lecturer table
-                    await InsertLecturerIntoDatabase();
+                    await _userManager.AddToRoleAsync(user, "Lecturer");
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
@@ -155,57 +183,27 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             return Page();
         }
 
-        private async Task InsertLecturerIntoDatabase()
+        private ApplicationUser CreateUser()
         {
-            // SQL connection string to your database
-            string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                // SQL command to insert a new lecturer
-                string query = "INSERT INTO Lecturer (firstName, lastName, phoneNumber, EmailAddress, nqfLevel, password) VALUES (@FirstName, @LastName, @PhoneNumber, @EmailAddress, @NQFLevel, @Password)";
-
-                // Debug output of SQL command
-                Console.WriteLine();
-                Console.WriteLine("**********************************************************************************************");
-                Console.WriteLine("SQL query: " + query);
-                // Debug output of parameters
-                Console.WriteLine($"Inserting: {Input.FirstName}, {Input.LastName}, {Input.PhoneNumber}, {Input.EmailAddress}, {Input.NQFLevel}, {Input.Password}, {Input.ConfirmPassword}");
-                Console.WriteLine("**********************************************************************************************");
-                Console.WriteLine();
-
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    // Setting up the parameters to avoid SQL injection
-                    command.Parameters.AddWithValue("@FirstName", Input.FirstName);
-                    command.Parameters.AddWithValue("@LastName", Input.LastName);
-                    command.Parameters.AddWithValue("@PhoneNumber", Input.PhoneNumber);
-                    command.Parameters.AddWithValue("@EmailAddress", Input.EmailAddress);
-                    command.Parameters.AddWithValue("@NQFLevel", Input.NQFLevel);
-                    command.Parameters.AddWithValue("@Password", Input.Password); // Consider hashing this before storing
-
-                    try
-                    {
-                        await command.ExecuteNonQueryAsync();
-                    }
-                    catch (SqlException ex)
-                    {
-                        // Log exception (you may use your logging framework here)
-                        Console.WriteLine($"SQL Exception: {ex.Message}");
-                    }
-                }
+                return Activator.CreateInstance<ApplicationUser>();
+            }
+            catch
+            {
+                throw new InvalidOperationException($"Can't create an instance of '{nameof(ApplicationUser)}'. " +
+                    $"Ensure that '{nameof(ApplicationUser)}' is not an abstract class and has a parameterless constructor, or alternatively " +
+                    $"override the register page in /Areas/Identity/Pages/Account/Register.cshtml");
             }
         }
 
         private IUserEmailStore<ApplicationUser> GetEmailStore()
         {
-            if (!(_userStore is IUserEmailStore<ApplicationUser> emailStore))
+            if (!_userManager.SupportsUserEmail)
             {
                 throw new NotSupportedException("The default UI requires a user store with email support.");
             }
-            return emailStore;
+            return (IUserEmailStore<ApplicationUser>)_userStore;
         }
     }
 }

@@ -249,20 +249,8 @@
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
-      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Return_Request_Customer56789.docx",
-      "PackagePath": "staticwebassets\\uploads\\Return_Request_Customer56789.docx"
-    },
-    {
-      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Return_Request_Customer56789.pdf",
-      "PackagePath": "staticwebassets\\uploads\\Return_Request_Customer56789.pdf"
-    },
-    {
       "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_CLDV6212 _PART_2.pdf",
       "PackagePath": "staticwebassets\\uploads\\ST10050442_CLDV6212 _PART_2.pdf"
-    },
-    {
-      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Sales_Report_Q3_2024.xlsx",
-      "PackagePath": "staticwebassets\\uploads\\Sales_Report_Q3_2024.xlsx"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ST10050442_PROG6212_PART_1.Microsoft.AspNetCore.StaticWebAssets.props",
