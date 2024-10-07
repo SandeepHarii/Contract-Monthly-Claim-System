@@ -39,11 +39,14 @@
                                     <td>@claim.SubmissionDate.ToString("yyyy-MM-dd")</td>
                                     <td>@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
                                     <td>
-
                                         <button class="view-button"
-                                                onclick="showDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName', '@claim.HoursWorked', ' @claim.HourlyRate', ' @claim.TotalAmount',  '@claim.SubmissionDate.ToString("yyyy-MM-dd")', '@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")', '@claim.SupportingDocument',
-                                       '@claim.Status','@claim.Description')">View</button>
-
+                                                onclick="showDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName',
+                                                                      '@claim.Status', '@claim.SubmissionDate.ToString("yyyy-MM-dd")',
+                                                                      '@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")',
+                                                                      @claim.HoursWorked, @claim.HourlyRate, @claim.TotalAmount,
+                                                                      '@claim.SupportingDocument', '@claim.Description')">
+                                            View
+                                        </button>
                                     </td>
                                 </tr>
                             }
@@ -93,26 +96,26 @@
 
     <script>
         // Function to display claim details
-        function showDetails(claimID, firstName, lastName, hoursWorked, hourlyRate, totalAmount, dateSubmitted, dateApproved, supportingDocument, status, description) {
-            console.log(claimID, firstName, lastName, hoursWorked, hourlyRate, totalAmount, dateSubmitted, dateApproved, supportingDocument, status, description);
-
+        function showDetails(claimID, firstName, lastName, status, dateSubmitted, dateApproved, hoursWorked, hourlyRate, totalAmount, supportingDocument, description) {
             document.getElementById('detail-claim-id').innerText = claimID;
             document.getElementById('detail-first-name').innerText = firstName;
             document.getElementById('detail-last-name').innerText = lastName;
+            document.getElementById('detail-status').innerText = status;
+            document.getElementById('detail-status').className = 'status-label ' + status.toLowerCase(); // Set status color
             document.getElementById('detail-hours-worked').innerText = hoursWorked;
-            document.getElementById('detail-hourly-rate').innerText = parseFloat(hourlyRate).toFixed(2);
-            document.getElementById('detail-total-amount').innerText = parseFloat(totalAmount).toFixed(2);
+            document.getElementById('detail-hourly-rate').innerText = hourlyRate.toFixed(2);
+            document.getElementById('detail-total-amount').innerText = totalAmount.toFixed(2);
             document.getElementById('detail-date-submitted').innerText = dateSubmitted;
             document.getElementById('detail-date-approved').innerText = dateApproved || 'N/A'; // Show 'N/A' if not approved
             document.getElementById('detail-supporting-document').innerText = supportingDocument;
-            document.getElementById('detail-status').innerText = status;
-            document.getElementById('detail-status').className = 'status-label ' + status.toLowerCase(); // Set status color
             document.getElementById('detail-description').innerText = description;
-
-            // Display the details section
             document.getElementById('details-section').style.display = 'block';
         }
 
+        // Function to hide claim details
+        function hideDetails() {
+            document.getElementById('details-section').style.display = 'none';
+        }
     </script>
 </body>
 </html>
