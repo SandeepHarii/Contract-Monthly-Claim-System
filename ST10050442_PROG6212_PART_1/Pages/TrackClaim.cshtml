@@ -1,0 +1,121 @@
+﻿@page
+@model ST10050442_PROG6212_PART_1.Pages.TrackClaimModel
+@{
+    ViewData["Title"] = "TrackClaim";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Claims</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper">
+            <!-- Claim Table -->
+            <div class="claim-table">
+                <h2 class="text-primary">Track Your Claims</h2>
+                <hr />
+                <div class="table-container">
+                    <table class="track-table">
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Status</th>
+                                <th>Date Submitted</th>
+                                <th>Date Approved</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var claim in Model.Claims)
+                            {
+                                <tr>
+                                    <td>@claim.ClaimID</td>
+                                    <td><span class="status-label @(claim.Status?.ToLower())">@claim.Status</span></td>
+                                    <td>@claim.SubmissionDate.ToString("yyyy-MM-dd")</td>
+                                    <td>@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                                    <td>
+                                        <button class="view-button"
+                                                onclick="showDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName',
+                                                                      '@claim.Status', '@claim.SubmissionDate.ToString("yyyy-MM-dd")',
+                                                                      '@(claim.ApprovalDate.HasValue ? claim.ApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")',
+                                                                      @claim.HoursWorked, @claim.HourlyRate, @claim.TotalAmount,
+                                                                      '@claim.SupportingDocument', '@claim.Description')">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Claim Details Section -->
+            <div id="details-section" class="details-section" style="display: none;">
+                <button class="close-button" onclick="hideDetails()">×</button>
+                <h2>Claim Details</h2>
+                <hr />
+                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
+                <hr />
+                <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+                <hr />
+                <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+                <hr />
+                <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+                <hr />
+                <p><strong>Hourly Rate:</strong> R<span id="detail-hourly-rate"></span></p>
+                <hr />
+                <p><strong>Total Amount:</strong> R<span id="detail-total-amount"></span></p>
+                <hr />
+                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                <hr />
+                <p><strong>Date Approved:</strong> <span id="detail-date-approved"></span></p>
+                <hr />
+                <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                <hr />
+                <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
+                <hr />
+                <p><strong>Description:</strong> <span id="detail-description"></span></p>
+            </div>
+
+            <!-- Button Example to show details 
+            <button class="view-button" onclick="showDetails('123', 'John', 'Doe', 'Approved', '2024-10-01', '2024-10-02', 40, 15.00, 600.00, 'document.pdf', 'Worked on project A.')">
+                View Details
+            </button> -->
+
+            <div class="d-flex gap-3">
+                <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to display claim details
+        function showDetails(claimID, firstName, lastName, status, dateSubmitted, dateApproved, hoursWorked, hourlyRate, totalAmount, supportingDocument, description) {
+            document.getElementById('detail-claim-id').innerText = claimID;
+            document.getElementById('detail-first-name').innerText = firstName;
+            document.getElementById('detail-last-name').innerText = lastName;
+            document.getElementById('detail-status').innerText = status;
+            document.getElementById('detail-status').className = 'status-label ' + status.toLowerCase(); // Set status color
+            document.getElementById('detail-hours-worked').innerText = hoursWorked;
+            document.getElementById('detail-hourly-rate').innerText = hourlyRate.toFixed(2);
+            document.getElementById('detail-total-amount').innerText = totalAmount.toFixed(2);
+            document.getElementById('detail-date-submitted').innerText = dateSubmitted;
+            document.getElementById('detail-date-approved').innerText = dateApproved || 'N/A'; // Show 'N/A' if not approved
+            document.getElementById('detail-supporting-document').innerText = supportingDocument;
+            document.getElementById('detail-description').innerText = description;
+            document.getElementById('details-section').style.display = 'block';
+        }
+
+        // Function to hide claim details
+        function hideDetails() {
+            document.getElementById('details-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

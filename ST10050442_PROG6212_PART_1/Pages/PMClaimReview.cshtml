@@ -1,0 +1,133 @@
+﻿    @page
+    @model ST10050442_PROG6212_PART_1.Pages.PMClaimReviewModel
+    @{
+        ViewData["Title"] = "PMClaimReview";
+    }
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PM Claim Review</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="wrapper pm-claim-review-wrapper">
+                <h2 class="text-primary">Claim Review - Academic Manager</h2>
+                <hr />
+                <!-- Claim Table -->
+                <div class="claim-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Designated Role</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Date Submitted</th>
+                                <th>First Approver</th>
+                                <th>First Approver Status</th>
+                                <th>Overall Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Example row, repeat this block for each claim -->
+                            <tr>
+                                <td>Coordinator</td>
+                                <td>John</td>
+                                <td>Doe</td>
+                                <td>2024-09-01</td>
+                                <td>Sandeep Hari</td>
+                                <td><span class="status-label approved">Approved</span></td>
+                                <td><span class="status-label pending">Pending Review</span></td>
+                                <td>
+                                    <button class="view-button" onclick="showDetails('John', 'Doe', '2024-09-01', 'Approved', '40', '25', '1000', 'Project X', 'Sandeep Hari', 'Description here')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Lecturer</td>
+                                <td>Jane</td>
+                                <td>Smith</td>
+                                <td>2024-08-15</td>
+                                <td>Sandeep Hari</td>
+                                <td><span class="status-label approved">Approved</span></td>
+                                <td><span class="status-label pending">Pending Review</span></td>
+                                <td>
+                                    <button class="view-button" onclick="showDetails('Jane', 'Smith', '2024-08-15', 'Approved', '35', '30', '1050', 'Conference Y', 'Sandeep Hari', 'Description here')">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <!-- Claim Details Section -->
+                <div id="details-section" class="details-section">
+                    <button class="close-button" onclick="hideDetails()">×</button>
+                    <h2>Claim Details</h2>
+                    <hr />
+                    <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+                    <hr />
+                    <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+                    <hr />
+                    <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                    <hr />
+                    <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+                    <hr />
+                    <p><strong>Hourly Rate:</strong> R <span id="detail-hourly-rate"></span></p>
+                    <hr />
+                    <p><strong>Total Amount:</strong> R <span id="detail-total-amount"></span></p>
+                    <hr />
+                    <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                    <hr />
+                    <p><strong>First Approver:</strong> <span id="first-approver"></span></p>
+                    <hr />
+                    <p><strong>Description:</strong> <span id="detail-description"></span></p>
+                    <hr />
+
+                    <div class="button-container">
+                        <button class="approve-button" onclick="confirmAction('approve')" type="button">Approve</button>
+                        <button class="reject-button" onclick="confirmAction('reject')" type="button">Reject</button>
+                    </div>
+                </div>
+
+                <p></p>
+
+                <div class="d-flex gap-3">
+                    <a class="btn btn-outline-primary rounded flex-grow-1" href="/AcademicManager" role="button">Back</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Function to display claim details
+            function showDetails(firstName, lastName, dateSubmitted, status, hoursWorked, hourlyRate, totalAmount, supportingDocument, firstApprover, description) {
+                document.getElementById('detail-first-name').innerText = firstName;
+                document.getElementById('detail-last-name').innerText = lastName;
+                document.getElementById('detail-date-submitted').innerText = dateSubmitted;
+                document.getElementById('detail-hours-worked').innerText = hoursWorked;
+                document.getElementById('detail-hourly-rate').innerText = hourlyRate;
+                document.getElementById('detail-total-amount').innerText = totalAmount;
+                document.getElementById('detail-supporting-document').innerText = supportingDocument;
+                document.getElementById('first-approver').innerText = firstApprover;
+                document.getElementById('detail-description').innerText = description;
+                document.getElementById('details-section').style.display = 'block';
+            }
+
+            // Function to hide claim details
+            function hideDetails() {
+                document.getElementById('details-section').style.display = 'none';
+            }
+
+            // Function to confirm action
+            function confirmAction(action) {
+                let confirmMessage = action === 'approve' ? 'Are you sure you want to approve this claim?' : 'Are you sure you want to reject this claim?';
+                if (confirm(confirmMessage)) {
+                    alert(`Claim has been ${action}d.`);
+                }
+            }
+        </script>
+    </body>
+    </html>

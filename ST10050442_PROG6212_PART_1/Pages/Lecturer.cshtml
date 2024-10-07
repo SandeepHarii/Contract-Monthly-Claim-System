@@ -1,0 +1,77 @@
+﻿@page
+@model ST10050442_PROG6212_PART_1.Pages.LecturerModel
+@{
+
+    ViewData["Title"] = "Lecturer Page";
+
+}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome, Lecturer</h1>
+        <p>Manage your claims and track their status.</p>
+    </div>
+</section>
+
+<!-- Feature Section -->
+    <div class="container">
+        <div class="card-container">
+            <!-- Feature 1: Submit Claim -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="bx bx-file"></i>
+                </div>
+                <div class="card-content">
+                    <h2>Submit Claim</h2>
+                    <p>Easily submit your claims for review.</p>
+                    <a href="./SubmitClaim" class="btn btn-outline-primary rounded">Submit Claim</a>
+                </div>
+            </div>
+            <!-- Feature 2: Track Claim -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="bx bx-trending-up"></i>
+                </div>
+                <div class="card-content">
+                    <h2>Track/View Claims</h2>
+                    <p>Monitor the status of your submitted claims.</p>
+                    <a href="./TrackClaim" class="btn btn-outline-primary rounded">Track/View Claims</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!--<h2 class="text-center">Lecturer</h2>
+
+<div>
+    StaffID: @Model.Lecturer?.StaffID
+</div>
+
+<div>
+    First Name: @Model.Lecturer?.FirstName
+</div>
+
+<div>
+    Last Name: @Model.Lecturer?.LastName
+</div>
+
+<div>
+    Phone Number: @Model.Lecturer?.PhoneNumber
+</div>
+
+<div>
+    Email Address: @Model.Lecturer?.EmailAddress
+</div>
+
+<div>
+    NQF Level: @Model.Lecturer?.NQFLevel
+</div>
+
+<div>
+    Password: @Model.Lecturer?.Password
+</div>
+
+<div>
+    Confirm Password: @Model.Lecturer?.ConfirmPassword
+</div>-->
