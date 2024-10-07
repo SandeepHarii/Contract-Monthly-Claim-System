@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj": {}
+    "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj": {
+    "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
+        "projectUniqueName": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
         "projectName": "ST10050442_PROG6212_PART_1",
-        "projectPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
+        "projectPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj",
         "packagesPath": "C:\\Users\\Sande\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\obj\\",
+        "outputPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Sande\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -71,6 +71,10 @@
             "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
               "target": "Package",
               "version": "[8.0.4, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.8.6, )"
             }
           },
           "imports": [

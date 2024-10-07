@@ -37,7 +37,7 @@
                                 <td>2024-09-01</td>
                                 <td>N/A</td>
                                 <td>
-                                    <button class="btn-view" onclick="showDetails('12345', 'John', 'Doe', 'Pending', '2024-09-01', 'N/A', 8, 100, 800, 'Document1.pdf', 'Claim pending for approval')">View</button>
+                                    <button class="view-button" onclick="showDetails('12345', 'John', 'Doe', 'Pending', '2024-09-01', 'N/A', 8, 100, 800, 'Document1.pdf', 'Claim pending for approval')">View</button>
                                 </td>
                             </tr>
                             <tr>
@@ -46,7 +46,7 @@
                                 <td>2024-08-15</td>
                                 <td>2024-08-20</td>
                                 <td>
-                                    <button class="btn-view" onclick="showDetails('67890', 'Jane', 'Smith', 'Approved', '2024-08-15', '2024-08-20', 10, 120, 1200, 'Document2.pdf', 'Claim approved successfully')">View</button>
+                                    <button class="view-button" onclick="showDetails('67890', 'Jane', 'Smith', 'Approved', '2024-08-15', '2024-08-20', 10, 120, 1200, 'Document2.pdf', 'Claim approved successfully')">View</button>
                                 </td>
                             </tr>
                             <tr>
@@ -55,7 +55,7 @@
                                 <td>2024-07-22</td>
                                 <td>N/A</td>
                                 <td>
-                                    <button class="btn-view" onclick="showDetails('54321', 'Michael', 'Brown', 'Rejected', '2024-07-22', 'N/A', 5, 150, 750, 'Document3.pdf', 'Claim rejected due to missing info')">View</button>
+                                    <button class="view-button" onclick="showDetails('54321', 'Michael', 'Brown', 'Rejected', '2024-07-22', 'N/A', 5, 150, 750, 'Document3.pdf', 'Claim rejected due to missing info')">View</button>
                                 </td>
                             </tr>
                         </tbody>
@@ -69,17 +69,29 @@
                 <h2>Claim Details</h2>
                 <hr />
                 <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
+                <hr />
                 <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+                <hr />
                 <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+                <hr />
                 <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+                <hr />
                 <p><strong>Hourly Rate:</strong> R<span id="detail-hourly-rate"></span></p>
+                <hr />
                 <p><strong>Total Amount:</strong> R<span id="detail-total-amount"></span></p>
+                <hr />
                 <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+                <hr />
                 <p><strong>Date Approved:</strong> <span id="detail-date-approved"></span></p>
+                <hr />
                 <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+                <hr />
                 <p><strong>Status:</strong> <span id="detail-status" class="status-label"></span></p>
+                <hr />
                 <p><strong>Description:</strong> <span id="detail-description"></span></p>
             </div>
+
+            <p></p>
 
             <div class="d-flex gap-3">
                 <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>

@@ -1,22 +1,14 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\",
+  "WorkspaceRootPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\pmclaimreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\pmclaimreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current - copy\\st10050442_prog6212_part_1\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\reviewclaims.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\reviewclaims.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\trackclaim.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\trackclaim.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current - copy\\st10050442_prog6212_part_1\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -39,54 +31,27 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "PMClaimReview.cshtml",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\PMClaimReview.cshtml",
-              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\PMClaimReview.cshtml",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\PMClaimReview.cshtml",
-              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\PMClaimReview.cshtml",
-              "ViewState": "AQIAABIAAAAAAAAAAAAAABgAAAAsAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2024-09-10T12:14:59.179Z",
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ViewState": "AQIAAKYAAAAAAAAAAAAcwBIAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-02T14:20:55.118Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ReviewClaims.cshtml",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\ReviewClaims.cshtml",
-              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\ReviewClaims.cshtml",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\ReviewClaims.cshtml",
-              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\ReviewClaims.cshtml",
-              "ViewState": "AQIAAEQAAAAAAAAAAAAgwFIAAAAPAAAA",
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current - Copy\\ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAhwA8AAAA/AAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2024-09-10T11:56:10.567Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "site.css",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\css\\site.css",
-              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\wwwroot\\css\\site.css",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\wwwroot\\css\\site.css",
-              "ViewState": "AQIAAGYBAAAAAAAAAAAkwHABAAALAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2024-09-10T11:42:20.915Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TrackClaim.cshtml",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\TrackClaim.cshtml",
-              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\TrackClaim.cshtml",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\TrackClaim.cshtml",
-              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\TrackClaim.cshtml",
-              "ViewState": "AQIAAFgAAAAAAAAAAAAgwE8AAABlAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2024-09-10T11:33:21.498Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-02T14:20:25.399Z"
             }
           ]
         }
