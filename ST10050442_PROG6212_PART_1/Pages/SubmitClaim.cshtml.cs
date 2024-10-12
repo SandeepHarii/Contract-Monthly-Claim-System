@@ -70,7 +70,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
             string filePath = "";
             if (Claim.SupportingDocument != null && Claim.SupportingDocument.Length > 0)
             {
-                filePath = Path.Combine("wwwroot/uploads", Claim.SupportingDocument.FileName);
+                filePath = Path.Combine("wwwroot/uploads/", Claim.SupportingDocument.FileName);
 
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
@@ -88,8 +88,8 @@ namespace ST10050442_PROG6212_PART_1.Pages
                     connection.Open();
 
                     // SQL insert query
-                    string sql = "INSERT INTO Claims (StaffID, SubmissionDate, HoursWorked, HourlyRate, TotalAmount, SupportingDocument, Description) " +
-                                 "VALUES (@StaffID, @SubmissionDate, @HoursWorked, @HourlyRate, @TotalAmount, @SupportingDocument, @Description)";
+                    string sql = "INSERT INTO Claims (StaffID, SubmissionDate, HoursWorked, HourlyRate, TotalAmount, SupportingDocument, Status, Description) " +
+                                 "VALUES (@StaffID, @SubmissionDate, @HoursWorked, @HourlyRate, @TotalAmount, @SupportingDocument, @Status, @Description)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
@@ -100,6 +100,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                         command.Parameters.AddWithValue("@HourlyRate", Claim.HourlyRate);
                         command.Parameters.AddWithValue("@TotalAmount", Claim.TotalAmount);
                         command.Parameters.AddWithValue("@SupportingDocument", filePath);
+                        command.Parameters.AddWithValue("@Status", "Pending");
                         command.Parameters.AddWithValue("@Description", Claim.Description);
 
                         // Execute SQL insert command

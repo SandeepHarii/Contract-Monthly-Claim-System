@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "1bcbuinpG9EiVwOHVnGn0RG/6PR68iMzU4YOlL6vKP0=",
+  "Hash": "crj1068VQluvahFx9yX7NRkX7tAL6iJDg1/IJOkOPBs=",
   "Source": "ST10050442_PROG6212_PART_1",
   "BasePath": "_content/ST10050442_PROG6212_PART_1",
   "Mode": "Default",
@@ -2354,12 +2354,12 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Return_Request_Customer56789.docx",
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ICE Task 1.pdf",
       "SourceId": "ST10050442_PROG6212_PART_1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
       "BasePath": "_content/ST10050442_PROG6212_PART_1",
-      "RelativePath": "uploads/Return_Request_Customer56789.docx",
+      "RelativePath": "uploads/ICE Task 1.pdf",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -2370,15 +2370,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\Return_Request_Customer56789.docx"
+      "OriginalItemSpec": "wwwroot\\uploads\\ICE Task 1.pdf"
     },
     {
-      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Return_Request_Customer56789.pdf",
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf",
       "SourceId": "ST10050442_PROG6212_PART_1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
       "BasePath": "_content/ST10050442_PROG6212_PART_1",
-      "RelativePath": "uploads/Return_Request_Customer56789.pdf",
+      "RelativePath": "uploads/ST10050442_ADDB7311_Assignment_2.pdf",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -2389,45 +2389,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\Return_Request_Customer56789.pdf"
-    },
-    {
-      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Sales_Report_Q3_2024.xlsx",
-      "SourceId": "ST10050442_PROG6212_PART_1",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
-      "BasePath": "_content/ST10050442_PROG6212_PART_1",
-      "RelativePath": "uploads/Sales_Report_Q3_2024.xlsx",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\Sales_Report_Q3_2024.xlsx"
-    },
-    {
-      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_CLDV6212 _PART_2.pdf",
-      "SourceId": "ST10050442_PROG6212_PART_1",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
-      "BasePath": "_content/ST10050442_PROG6212_PART_1",
-      "RelativePath": "uploads/ST10050442_CLDV6212 _PART_2.pdf",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "AssetMergeBehavior": "PreferTarget",
-      "AssetMergeSource": "",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_CLDV6212 _PART_2.pdf"
+      "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf"
     }
   ]
 }

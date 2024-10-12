@@ -98,11 +98,15 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
         {
             returnUrl ??= Url.Content("~/");
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
             if (ModelState.IsValid)
             {
+                // Get the next available StaffID from the database
+                int newStaffID = await GetNextStaffIDAsync();
+
                 var user = new ApplicationUser
                 {
-                    // StaffID will be auto-generated in the database
+                    StaffID = newStaffID, // Auto-generated StaffID
                     FirstName = Input.FirstName,
                     LastName = Input.LastName,
                     UserName = Input.EmailAddress,
@@ -121,7 +125,7 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                     await _userManager.AddToRoleAsync(user, "Lecturer");
 
                     // Insert lecturer details into the Lecturer table
-                    await InsertLecturerIntoDatabase();
+                    await InsertLecturerIntoDatabase(user);
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
@@ -155,8 +159,10 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             return Page();
         }
 
-        private async Task InsertLecturerIntoDatabase()
+        private async Task<int> GetNextStaffIDAsync()
         {
+            int nextStaffID = 1; // Default value if the table is empty
+
             // SQL connection string to your database
             string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
 
@@ -164,27 +170,40 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             {
                 await connection.OpenAsync();
 
-                // SQL command to insert a new lecturer
-                string query = "INSERT INTO Lecturer (firstName, lastName, phoneNumber, EmailAddress, nqfLevel, password) VALUES (@FirstName, @LastName, @PhoneNumber, @EmailAddress, @NQFLevel, @Password)";
-
-                // Debug output of SQL command
-                Console.WriteLine();
-                Console.WriteLine("**********************************************************************************************");
-                Console.WriteLine("SQL query: " + query);
-                // Debug output of parameters
-                Console.WriteLine($"Inserting: {Input.FirstName}, {Input.LastName}, {Input.PhoneNumber}, {Input.EmailAddress}, {Input.NQFLevel}, {Input.Password}, {Input.ConfirmPassword}");
-                Console.WriteLine("**********************************************************************************************");
-                Console.WriteLine();
+                string query = "SELECT ISNULL(MAX(StaffID), 0) + 1 FROM Lecturer";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Setting up the parameters to avoid SQL injection
-                    command.Parameters.AddWithValue("@FirstName", Input.FirstName);
-                    command.Parameters.AddWithValue("@LastName", Input.LastName);
-                    command.Parameters.AddWithValue("@PhoneNumber", Input.PhoneNumber);
-                    command.Parameters.AddWithValue("@EmailAddress", Input.EmailAddress);
-                    command.Parameters.AddWithValue("@NQFLevel", Input.NQFLevel);
-                    command.Parameters.AddWithValue("@Password", Input.Password); // Consider hashing this before storing
+                    var result = await command.ExecuteScalarAsync();
+                    nextStaffID = Convert.ToInt32(result);
+                }
+            }
+
+            return nextStaffID;
+        }
+
+
+        private async Task InsertLecturerIntoDatabase(ApplicationUser user)
+        {
+            string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "INSERT INTO Lecturer (StaffID, firstName, lastName, phoneNumber, EmailAddress, nqfLevel, PasswordHash, ConfirmPassword) " +
+                               "VALUES (@StaffID, @FirstName, @LastName, @PhoneNumber, @EmailAddress, @NQFLevel, @PasswordHash, @ConfirmPassword)";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@StaffID", user.StaffID);
+                    command.Parameters.AddWithValue("@FirstName", user.FirstName);
+                    command.Parameters.AddWithValue("@LastName", user.LastName);
+                    command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
+                    command.Parameters.AddWithValue("@EmailAddress", user.Email);
+                    command.Parameters.AddWithValue("@NQFLevel", user.NQFLevel);
+                    command.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
+                    command.Parameters.AddWithValue("@ConfirmPassword", Input.ConfirmPassword);
 
                     try
                     {
@@ -192,12 +211,12 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                     }
                     catch (SqlException ex)
                     {
-                        // Log exception (you may use your logging framework here)
                         Console.WriteLine($"SQL Exception: {ex.Message}");
                     }
                 }
             }
         }
+
 
         private IUserEmailStore<ApplicationUser> GetEmailStore()
         {

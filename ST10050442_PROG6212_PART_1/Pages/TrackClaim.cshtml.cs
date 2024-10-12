@@ -93,7 +93,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
         {
             // Log claim details for debugging
             _logger.LogInformation("***************************************************************************************************");
-            _logger.LogInformation("Passed SQL insert: " +
+            _logger.LogInformation("Passed SQL select: " +
                 "\nStaffID: {StaffID}, " +
                 "\nFirstName: {FirstName}, " +
                 "\nLastName: {LastName}, " +
