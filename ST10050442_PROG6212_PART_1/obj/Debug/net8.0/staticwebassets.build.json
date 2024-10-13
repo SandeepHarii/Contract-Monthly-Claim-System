@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "crj1068VQluvahFx9yX7NRkX7tAL6iJDg1/IJOkOPBs=",
+  "Hash": "ov5bpY0/7oPtf6+n6zawrb92PiHxU6PKLnVQBWuZiI4=",
   "Source": "ST10050442_PROG6212_PART_1",
   "BasePath": "_content/ST10050442_PROG6212_PART_1",
   "Mode": "Default",
@@ -2390,6 +2390,44 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_2.pdf",
+      "SourceId": "ST10050442_PROG6212_PART_1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
+      "BasePath": "_content/ST10050442_PROG6212_PART_1",
+      "RelativePath": "uploads/ST10050442_PROG6212_ICE_Task_2.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_2.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_3.pdf",
+      "SourceId": "ST10050442_PROG6212_PART_1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
+      "BasePath": "_content/ST10050442_PROG6212_PART_1",
+      "RelativePath": "uploads/ST10050442_PROG6212_ICE_Task_3.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_3.pdf"
     }
   ]
 }

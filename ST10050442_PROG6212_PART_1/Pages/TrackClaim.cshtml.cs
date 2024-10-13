@@ -31,11 +31,28 @@ namespace ST10050442_PROG6212_PART_1.Pages
                 {
                     await connection.OpenAsync();
                     string query = @"
-                        SELECT c.StaffID, l.FirstName, l.LastName, c.ClaimID, c.Status, c.SubmissionDate, c.ApprovalDate, c.HoursWorked, 
-                               c.HourlyRate, c.TotalAmount, c.SupportingDocument, c.Description
-                        FROM Claims c
-                        JOIN Lecturer l ON c.StaffID = l.StaffID
-                        WHERE l.StaffID = @StaffID"; // Filter by the logged-in lecturer's StaffID
+                        SELECT 
+                            c.StaffID, 
+                            l.FirstName, 
+                            l.LastName, 
+                            c.ClaimID, 
+                            c.ClaimSubmissionDate, 
+                            c.FirstApprovalStatus, 
+                            c.FirstApprovalDate, 
+                            c.SecondApprovalStatus, 
+                            c.SecondApprovalDate, 
+                            c.FinalApprovalStatus,  
+                            c.HoursWorked, 
+                            c.HourlyRate, 
+                            c.TotalAmount, 
+                            c.SupportingDocument, 
+                            c.Description
+                        FROM 
+                            Claims c
+                        JOIN 
+                            Lecturer l ON c.StaffID = l.StaffID
+                        WHERE 
+                            l.StaffID = @StaffID"; // Filter by the logged-in lecturer's StaffID
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -51,14 +68,17 @@ namespace ST10050442_PROG6212_PART_1.Pages
                                     FirstName = reader.GetString(1), // FirstName
                                     LastName = reader.GetString(2), // LastName
                                     ClaimID = reader.GetInt32(3), // ClaimID
-                                    Status = reader.IsDBNull(4) ? null : reader.GetString(4), // Status
-                                    SubmissionDate = reader.GetDateTime(5), // SubmissionDate
-                                    ApprovalDate = reader.IsDBNull(6) ? (DateTime?)null : reader.GetDateTime(6), // ApprovalDate
-                                    HoursWorked = reader.GetDecimal(7), // HoursWorked
-                                    HourlyRate = reader.GetDecimal(8), // HourlyRate
-                                    TotalAmount = reader.GetDecimal(9), // TotalAmount
-                                    SupportingDocument = reader.IsDBNull(10) ? null : reader.GetString(10), // SupportingDocument
-                                    Description = reader.IsDBNull(11) ? null : reader.GetString(11) // Description
+                                    ClaimSubmissionDate = reader.GetDateTime(4), // ClaimSubmissionDate
+                                    FirstApprovalStatus = reader.IsDBNull(5) ? null : reader.GetString(5), // First Approval Status
+                                    FirstApprovalDate = reader.IsDBNull(6) ? (DateTime?)null : reader.GetDateTime(6), // First Approval Date
+                                    SecondApprovalStatus = reader.IsDBNull(7) ? null : reader.GetString(7), // Second Approval Status
+                                    SecondApprovalDate = reader.IsDBNull(8) ? (DateTime?)null : reader.GetDateTime(8), // Second Approval Date
+                                    FinalApprovalStatus = reader.IsDBNull(9) ? null : reader.GetString(9), // Final Approval Status
+                                    HoursWorked = reader.GetDecimal(10), // Hours Worked
+                                    HourlyRate = reader.GetDecimal(11), // Hourly Rate
+                                    TotalAmount = reader.GetDecimal(12), // Total Amount
+                                    SupportingDocument = reader.IsDBNull(13) ? null : reader.GetString(13), // Supporting Document
+                                    Description = reader.IsDBNull(14) ? null : reader.GetString(14) // Description
                                 };
 
                                 // Log claim details for debugging
@@ -97,7 +117,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                 "\nStaffID: {StaffID}, " +
                 "\nFirstName: {FirstName}, " +
                 "\nLastName: {LastName}, " +
-                "\nSubmissionDate: {SubmissionDate}, " +
+                "\nClaimSubmissionDate: {ClaimSubmissionDate}, " +
                 "\nHoursWorked: {HoursWorked}, " +
                 "\nHourlyRate: {HourlyRate}, " +
                 "\nTotalAmount: {TotalAmount}, " +
@@ -106,7 +126,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                 claim.StaffID,
                 claim.FirstName,
                 claim.LastName,
-                claim.SubmissionDate,
+                claim.ClaimSubmissionDate,
                 claim.HoursWorked,
                 claim.HourlyRate,
                 claim.TotalAmount,
@@ -118,13 +138,16 @@ namespace ST10050442_PROG6212_PART_1.Pages
 
     public class ClaimData
     {
-        public int StaffID { get; set; } // StaffId
-        public string FirstName { get; set; } // FirstName
-        public string LastName { get; set; } // LastName
+        public int StaffID { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
         public int ClaimID { get; set; }
-        public string Status { get; set; }
-        public DateTime SubmissionDate { get; set; }
-        public DateTime? ApprovalDate { get; set; }
+        public DateTime ClaimSubmissionDate { get; set; } // Renamed from SubmissionDate
+        public DateTime? FirstApprovalDate { get; set; }
+        public string FirstApprovalStatus { get; set; }
+        public DateTime? SecondApprovalDate { get; set; }
+        public string SecondApprovalStatus { get; set; }
+        public string FinalApprovalStatus { get; set; } // FinalApprovalDate removed
         public decimal HoursWorked { get; set; }
         public decimal HourlyRate { get; set; }
         public decimal TotalAmount { get; set; }
