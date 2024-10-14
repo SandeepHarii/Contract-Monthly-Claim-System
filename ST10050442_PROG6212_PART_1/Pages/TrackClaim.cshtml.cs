@@ -81,6 +81,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                                     Description = reader.IsDBNull(14) ? null : reader.GetString(14) // Description
                                 };
 
+
                                 // Log claim details for debugging
                                 LogClaimDetails(claim);
 
@@ -145,6 +146,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
         public DateTime ClaimSubmissionDate { get; set; } // Renamed from SubmissionDate
         public DateTime? FirstApprovalDate { get; set; }
         public string FirstApprovalStatus { get; set; }
+        public string FirstApproverName { get; set; }
         public DateTime? SecondApprovalDate { get; set; }
         public string SecondApprovalStatus { get; set; }
         public string FinalApprovalStatus { get; set; } // FinalApprovalDate removed

@@ -1,0 +1,122 @@
+﻿@page
+@model ST10050442_PROG6212_PART_1.Pages.Claims.FirstApprovalModel
+@{
+    ViewData["Title"] = "First Approval";
+}
+
+<div class="container my-5">
+    <h2 class="text-primary text-center">Claim for First Approval</h2>
+    <hr class="mb-4" />
+
+    <!-- Alert message for approval or rejection -->
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert @(Model.IsApproved ? "alert-success" : "alert-danger")" role="alert">
+            @Model.StatusMessage
+        </div>
+    }
+
+    @if (Model.Claims.Count == 0)
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            No claims need to be approved/rejected.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Staff ID</th>
+                    <th>Full Name</th>
+                    <th>Hours Worked</th>
+                    <th>Total Amount</th>
+                    <th>Description</th>
+                    <th>Supporting Document</th>
+                    <th>Claim Submission Date</th>
+                    <th>First Approver Name</th>
+                    <th>First Approval Status</th>
+                    <th>First Approval Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model.Claims)
+                {
+                    <tr class="record-row">
+                        <td>@claim.ClaimID</td>
+                        <td>@claim.StaffID</td>
+                        <td>@claim.FirstName @claim.LastName</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.TotalAmount.ToString("C")</td> <!-- Format as currency -->
+                        <td>@claim.Description</td>
+                        <td>
+                            <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">View Document</a>
+                        </td>
+                        <td>@claim.ClaimSubmissionDate.ToShortDateString()</td>
+                        <td>@claim.FirstApproverName</td>
+                        <td>@claim.FirstApprovalStatus</td>
+                        <td>@claim.FirstApprovalDate?.ToShortDateString()</td> <!-- Display 'N/A' if null -->
+                    </tr>
+                    <tr>
+                        <td colspan="11" class="text-center">
+                            <form method="post" class="d-inline">
+                                <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                <button type="submit" name="action" value="approve" class="btn btn-success btn-sm mx-3 btn-hover">Approve</button>
+                            </form>
+                            <form method="post" class="d-inline">
+                                <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm mx-3 btn-hover">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<style>
+    .container {
+        background-color: white;
+    }
+    /* General Styles */
+    .table {
+        border-radius: 0.5rem; /* Rounded corners for the table */
+        overflow: hidden; /* Ensures rounded corners work */
+    }
+
+    /* Styling the table header */
+    .thead-dark {
+        background-color: #343a40; /* Dark background for header */
+        color: white; /* White text for header */
+    }
+
+    /* Cell styles */
+    td {
+        vertical-align: middle; /* Center content vertically */
+    }
+
+    /* Highlighting row on hover */
+    .record-row:hover {
+        background-color: #f8f9fa; /* Light grey background on hover */
+    }
+
+    /* Button styles */
+    .btn {
+        padding: 0.5rem 1rem; /* Increased padding for buttons */
+        font-size: 1rem; /* Consistent font size */
+        transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+    }
+
+        .btn:hover {
+            filter: brightness(95%); /* Slightly darken button on hover */
+            transform: scale(0.95); /* Slightly shrink button on hover */
+        }
+
+    /* Space between buttons */
+    .mx-3 {
+        margin-left: 1rem; /* Larger space between buttons */
+        margin-right: 1rem;
+    }
+</style>
