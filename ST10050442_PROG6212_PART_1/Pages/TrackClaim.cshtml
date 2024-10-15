@@ -10,11 +10,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Your Claims</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="~/css/site.css">
 </head>
 <body>
     <div class="container">
-        <div class="wrapper">
             <!-- Claim Table -->
             <div class="claim-table">
                 <h2 class="text-primary">Track Your Claims</h2>
@@ -47,99 +46,59 @@
                                     <td><span class="status-label @(claim.FinalApprovalStatus?.ToLower())">@claim.FinalApprovalStatus</span></td>
                                     <td>@claim.Description</td>
                                     <td>
-                                        <button class="view-button"
-                                                onclick="showDetails('@claim.ClaimID',
-                                                                     '@claim.FirstName',
-                                                                     '@claim.LastName',
-                                                                     '@claim.HoursWorked',
-                                                                     '@claim.HourlyRate',
-                                                                     '@claim.TotalAmount',
-                                                                     '@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")',
-                                                                     '@(claim.FirstApprovalDate.HasValue ? claim.FirstApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")',
-                                                                     '@(claim.SecondApprovalDate.HasValue ? claim.SecondApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")',
-                                                                     '@claim.SupportingDocument',
-                                                                     '@claim.FinalApprovalStatus',
-                                                                     '@claim.Description')">
-                                            View
-                                        </button>
+                                        <button class="view-button" onclick="toggleDetails('@claim.ClaimID')">View</button>
+                                    </td>
+                                </tr>
+                                <tr id="details-@claim.ClaimID" class="details-section">
+                                    <td colspan="9">
+                                        <button class="close-button" onclick="toggleDetails('@claim.ClaimID')">×</button>
+                                        <h2>Claim Details</h2>
+                                        <hr />
+                                        <p><strong>Claim ID:</strong> @claim.ClaimID</p>
+                                        <hr />
+                                        <p><strong>First Name:</strong> @Html.Raw(claim.FirstName)</p>
+                                        <hr />
+                                        <p><strong>Last Name:</strong> @Html.Raw(claim.LastName)</p>
+                                        <hr />
+                                        <p><strong>Hours Worked:</strong> @claim.HoursWorked Hours</p>
+                                        <hr />
+                                        <p><strong>Hourly Rate:</strong> R @claim.HourlyRate</p>
+                                        <hr />
+                                        <p><strong>Total Amount:</strong> R @claim.TotalAmount</p>
+                                        <hr />
+                                        <p><strong>Date Submitted:</strong> @claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</p>
+                                        <hr />
+                                        <p><strong>Final Approval Status:</strong> @claim.FinalApprovalStatus</p>
+                                        <hr />
+                                        <p><strong>Supporting Document:</strong> @Html.Raw(claim.SupportingDocument)</p>
+                                        <hr />
+                                        <p><strong>Description:</strong> @Html.Raw(claim.Description)</p>
+                                        <hr />
                                     </td>
                                 </tr>
                             }
                         </tbody>
                     </table>
+
+                    <div class="d-flex gap-3">
+                        <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
+                    </div>
+
                 </div>
             </div>
 
-            <!-- Claim Details Section -->
-            <div id="details-section" class="details-section" style="display: none;">
-                <button class="close-button" onclick="hideDetails()">×</button>
-                <h2>Claim Details</h2>
-                <hr />
-                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
-                <hr />
-                <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
-                <hr />
-                <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
-                <hr />
-                <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
-                <hr />
-                <p><strong>Hourly Rate:</strong> R<span id="detail-hourly-rate"></span></p>
-                <hr />
-                <p><strong>Total Amount:</strong> R<span id="detail-total-amount"></span></p>
-                <hr />
-                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
-                <hr />
-                <p><strong>First Approval Date:</strong> <span id="detail-first-approval-date"></span></p>
-                <hr />
-                <p><strong>Second Approval Date:</strong> <span id="detail-second-approval-date"></span></p>
-                <hr />
-                <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
-                <hr />
-                <p><strong>Final Approval Status:</strong> <span id="detail-status" class="status-label"></span></p>
-                <hr />
-                <p><strong>Description:</strong> <span id="detail-description"></span></p>
-            </div>
-
-            <div class="d-flex gap-3">
-                <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
-            </div>
-        </div>
+            
     </div>
 
     <script>
-        // Function to display claim details
-        // Function to display or hide claim details
-        function showDetails(claimID, firstName, lastName, hoursWorked, hourlyRate, totalAmount, dateSubmitted, firstApprovalDate, secondApprovalDate, supportingDocument, status, description) {
-            const detailsSection = document.getElementById('details-section');
-
-            // Check if the details section is already visible and contains the same claim ID
-            if (detailsSection.style.display === 'block' && document.getElementById('detail-claim-id').innerText === claimID) {
-                // Hide the details section if it is already visible
-                hideDetails();
-                return;
+        // Function to show or hide claim details in the details section
+        function toggleDetails(claimId) {
+            const detailsRow = document.getElementById('details-' + claimId);
+            if (detailsRow.style.display === 'table-row') {
+                detailsRow.style.display = 'none';
+            } else {
+                detailsRow.style.display = 'table-row';
             }
-
-            // Ensure all fields are correctly populated
-            document.getElementById('detail-claim-id').innerText = claimID;
-            document.getElementById('detail-first-name').innerText = firstName;
-            document.getElementById('detail-last-name').innerText = lastName;
-            document.getElementById('detail-hours-worked').innerText = parseFloat(hoursWorked).toFixed(2);
-            document.getElementById('detail-hourly-rate').innerText = parseFloat(hourlyRate).toFixed(2);
-            document.getElementById('detail-total-amount').innerText = parseFloat(totalAmount).toFixed(2);
-            document.getElementById('detail-date-submitted').innerText = dateSubmitted;
-            document.getElementById('detail-first-approval-date').innerText = firstApprovalDate || 'N/A';
-            document.getElementById('detail-second-approval-date').innerText = secondApprovalDate || 'N/A';
-            document.getElementById('detail-supporting-document').innerText = supportingDocument;
-            document.getElementById('detail-status').innerText = status || 'Pending';
-            document.getElementById('detail-description').innerText = description;
-
-            // Display the details section
-            detailsSection.style.display = 'block';
-        }
-
-
-        function hideDetails() {
-            document.getElementById('details-section').style.display = 'none';
         }
     </script>
 </body>

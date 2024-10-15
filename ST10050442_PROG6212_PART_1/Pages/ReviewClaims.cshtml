@@ -1,181 +1,122 @@
 ﻿@page
-@model ST10050442_PROG6212_PART_1.Pages.ReviewClaimsModel
+@model ST10050442_PROG6212_PART_1.Pages.TrackClaimModel
 @{
-    ViewData["Title"] = "Review Claims";
+    ViewData["Title"] = "TrackClaim";
 }
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Approve/Reject Claims</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Track Claims</title>
+    <link rel="stylesheet" href="~/css/site.css">
 </head>
 <body>
-    <div class="container">
-        <div class="wrapper">
-            <h2 class="text-primary">Approve/Reject Claims</h2>
-            <hr />
-            <!-- Claim Table -->
-            <div class="claim-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>First Name</th>
-                            <th>Last Name</th>
-                            <th>Hours Worked</th>
-                            <th>Hourly Rate</th>
-                            <th>Total Amount</th>
-                            <th>Date Submitted</th>
-                            <th>First Approval Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var claim in Model.Claims)
-                        {
-                            <tr>
-                                <td>@claim.FirstName</td>
-                                <td>@claim.LastName</td>
-                                <td>@claim.HoursWorked</td>
-                                <td>@claim.HourlyRate</td>
-                                <td>@claim.TotalAmount</td>
-                                <td>@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</td>
-                                <td>@claim.FirstApprovalStatus</td>
-                                <td>
-                                    <button class="view-button"
-                                            onclick="toggleDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName', '@claim.HoursWorked', '@claim.HourlyRate', '@claim.TotalAmount', '@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")', '@claim.FirstApprovalDate?.ToString("yyyy-MM-dd")', '@claim.SupportingDocument', '@claim.FirstApprovalStatus', '@claim.Description')">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Claim Details Section -->
-            <div id="details-section" class="details-section">
-                <button class="close-button" type="button" onclick="hideDetails()" aria-label="Close details">×</button>
-                <h2>Claim Details</h2>
-                <hr />
-                <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
-                <hr />
-                <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
-                <hr />
-                <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
-                <hr />
-                <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
-                <hr />
-                <p><strong>Hourly Rate:</strong> R <span id="detail-hourly-rate"></span></p>
-                <hr />
-                <p><strong>Total Amount:</strong> R <span id="detail-total-amount"></span></p>
-                <hr />
-                <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
-                <hr />
-                <p><strong>First Approval Status:</strong> <span id="detail-approval-status"></span></p>
-                <hr />
-                <p><strong>First Approval Date:</strong> <span id="detail-approval-date"></span></p>
-                <hr />
-                <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
-                <hr />
-                <p><strong>Description:</strong> <span id="detail-description"></span></p>
-                <hr />
-
-                <div class="button-container">
-                    <button class="approve-button" onclick="confirmAction('approve')" type="button">Approve</button>
-                    <button class="reject-button" onclick="confirmAction('reject')" type="button">Reject</button>
-                </div>
-            </div>
-
-            <p></p>
-
-            <div class="d-flex gap-3">
-                <a class="btn btn-outline-primary rounded flex-grow-1" href="/ProgramCoordinator" role="button">Back</a>
-            </div>
-        </div>
+<div class="container">
+    <h1>Track Claims</h1>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Total Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model.Claims)
+                {
+                    <tr>
+                        <td>@claim.ClaimID</td>
+                        <td>@claim.FirstName</td>
+                        <td>@claim.LastName</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>R @claim.HourlyRate</td>
+                        <td>R @claim.TotalAmount</td>
+                        <td>
+                            <button class="view-button"
+                                    onclick="toggleDetails('@claim.ClaimID', '@claim.FirstName', '@claim.LastName', 
+                                    '@claim.HoursWorked', '@claim.HourlyRate', '@claim.TotalAmount', 
+                                    '@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")', 
+                                    '@claim.FinalApprovalStatus', 
+                                    '@claim.SupportingDocument', '@claim.Description')">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 
-    <script>
-        let currentClaimId = null; // Store the currently viewed claim ID
+    <!-- Claim Details Section -->
+    <div id="details-section" class="details-section">
+        <button class="close-button" onclick="hideDetails()">×</button>
+        <h2>Claim Details</h2>
+        <hr />
+        <p><strong>Claim ID:</strong> <span id="detail-claim-id"></span></p>
+        <hr />
+        <p><strong>First Name:</strong> <span id="detail-first-name"></span></p>
+        <hr />
+        <p><strong>Last Name:</strong> <span id="detail-last-name"></span></p>
+        <hr />
+        <p><strong>Hours Worked:</strong> <span id="detail-hours-worked"></span> Hours</p>
+        <hr />
+        <p><strong>Hourly Rate:</strong> R <span id="detail-hourly-rate"></span></p>
+        <hr />
+        <p><strong>Total Amount:</strong> R <span id="detail-total-amount"></span></p>
+        <hr />
+        <p><strong>Date Submitted:</strong> <span id="detail-date-submitted"></span></p>
+        <hr />
+        <p><strong>Final Approval Status:</strong> <span id="detail-final-approval-status"></span></p>
+        <hr />
+        <p><strong>Supporting Document:</strong> <span id="detail-supporting-document"></span></p>
+        <hr />
+        <p><strong>Description:</strong> <span id="detail-description"></span></p>
+        <hr />
+    </div>
 
-        // Function to toggle claim details
-        function toggleDetails(claimId, firstName, lastName, hoursWorked, hourlyRate, totalAmount, submissionDate, approvalDate, supportingDocument, approvalStatus, description) {
-            // Check if the details section is currently visible
-            if (currentClaimId === claimId) {
-                // If the same claim is clicked, hide the details
-                hideDetails();
-                currentClaimId = null; // Reset current claim ID
-            } else {
-                // If a new claim is clicked, show the details
-                document.getElementById('detail-claim-id').innerText = claimId;
-                document.getElementById('detail-first-name').innerText = firstName;
-                document.getElementById('detail-last-name').innerText = lastName;
-                document.getElementById('detail-hours-worked').innerText = hoursWorked;
-                document.getElementById('detail-hourly-rate').innerText = hourlyRate;
-                document.getElementById('detail-total-amount').innerText = totalAmount;
-                document.getElementById('detail-date-submitted').innerText = submissionDate;
-                document.getElementById('detail-approval-status').innerText = approvalStatus;
-                document.getElementById('detail-approval-date').innerText = approvalDate;
-                document.getElementById('detail-supporting-document').innerText = supportingDocument;
-                document.getElementById('detail-description').innerText = description;
+    <div class="d-flex gap-3">
+        <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
+    </div>
+</div>
 
-                document.getElementById('details-section').style.display = 'block';
-                currentClaimId = claimId; // Set the current claim ID
-            }
+<script>
+    let currentClaimId = null; // Store the currently viewed claim ID
+
+    // Function to toggle claim details
+    function toggleDetails(claimId, firstName, lastName, hoursWorked, hourlyRate, totalAmount, submissionDate, finalApprovalStatus, supportingDocument, description) {
+        // Check if the details section is currently visible
+        if (currentClaimId === claimId) {
+            // If the same claim is clicked, hide the details
+            hideDetails();
+            currentClaimId = null; // Reset current claim ID
+        } else {
+            // If a new claim is clicked, show the details
+            document.getElementById('detail-claim-id').innerText = claimId;
+            document.getElementById('detail-first-name').innerText = firstName;
+            document.getElementById('detail-last-name').innerText = lastName;
+            document.getElementById('detail-hours-worked').innerText = hoursWorked;
+            document.getElementById('detail-hourly-rate').innerText = hourlyRate;
+            document.getElementById('detail-total-amount').innerText = totalAmount;
+            document.getElementById('detail-date-submitted').innerText = submissionDate;
+            document.getElementById('detail-final-approval-status').innerText = finalApprovalStatus;
+            document.getElementById('detail-supporting-document').innerText = supportingDocument;
+            document.getElementById('detail-description').innerText = description;
+
+            document.getElementById('details-section').style.display = 'block';
+            currentClaimId = claimId; // Set the current claim ID
         }
+    }
 
-        // Function to hide claim details
-        function hideDetails() {
-            document.getElementById('details-section').style.display = 'none';
-        }
-
-        // Function to confirm approval or rejection
-        function confirmAction(action) {
-            var claimId = document.getElementById('detail-claim-id').innerText;
-
-            if (action === 'approve') {
-                // Send the approval request to the server
-                fetch(`ReviewClaims?handler=ApproveClaim&claimId=${claimId}`, { method: 'POST' })
-                    .then(response => {
-                        return response.text().then(text => {
-                            if (response.ok) {
-                                alert('Claim ' + claimId + ' approved!');
-                                location.reload(); // Refresh the page to show updated claims
-                            } else {
-                                console.error("Response text:", text); // Log the response text
-                                try {
-                                    const data = JSON.parse(text);
-                                    alert('Error approving claim: ' + data.message);
-                                } catch (e) {
-                                    alert('Error approving claim: ' + text); // Fallback to raw text
-                                }
-                            }
-                        });
-                    })
-                    .catch(error => {
-                        alert('Network error: ' + error.message);
-                    });
-
-            } else {
-                // Send the rejection request to the server
-                fetch(`ReviewClaims?handler=RejectClaim&claimId=${claimId}`, { method: 'POST' })
-                    .then(response => {
-                        if (response.ok) {
-                            alert('Claim ' + claimId + ' rejected!');
-                            location.reload(); // Refresh the page to show updated claims
-                        } else {
-                            return response.json().then(data => {
-                                alert('Error rejecting claim: ' + data.message);
-                            });
-                        }
-                    })
-                    .catch(error => {
-                        alert('Network error: ' + error.message);
-                    });
-            }
-        }
-    </script>
+    // Function to hide claim details
+    function hideDetails() {
+        document.getElementById('details-section').style.display = 'none';
+    }
+</script>
 </body>
 </html>

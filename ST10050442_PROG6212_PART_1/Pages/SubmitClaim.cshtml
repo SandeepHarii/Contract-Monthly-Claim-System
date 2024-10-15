@@ -17,7 +17,7 @@
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.StaffID" class="control-label">Staff ID</label>
                 <div class="input-with-icon">
-                    <input asp-for="Claim.StaffID" class="form-control" type="number" min="0" step="0.5"  value="@StaffID" readonly />
+                    <input asp-for="Claim.StaffID" class="form-control" type="number" min="0" step="0.5" value="@StaffID" readonly />
                 </div>
                 <span asp-validation-for="Claim.StaffID" class="text-danger"></span>
             </div>
@@ -33,7 +33,7 @@
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.HoursWorked" class="control-label">Hours Worked</label>
                 <div class="input-with-icon">
-                    <input asp-for="Claim.HoursWorked" class="form-control" type="number" min="0" step="0.5" placeholder="Enter hours worked" />
+                    <input asp-for="Claim.HoursWorked" class="form-control" type="number" min="0" step="0.5" placeholder="Enter hours worked" oninput="calculateTotalAmount()" />
                 </div>
                 <span asp-validation-for="Claim.HoursWorked" class="text-danger"></span>
             </div>
@@ -41,7 +41,7 @@
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.HourlyRate" class="control-label">Hourly Rate</label>
                 <div class="input-with-icon">
-                    <input asp-for="Claim.HourlyRate" class="form-control" type="number" min="0" step="0.01" placeholder="Enter hourly rate" />
+                    <input asp-for="Claim.HourlyRate" class="form-control" type="number" min="0" step="0.01" placeholder="Enter hourly rate" oninput="calculateTotalAmount()" />
                 </div>
                 <span asp-validation-for="Claim.HourlyRate" class="text-danger"></span>
             </div>
@@ -49,7 +49,7 @@
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.TotalAmount" class="control-label">Total Amount</label>
                 <div class="input-with-icon">
-                    <input asp-for="Claim.TotalAmount" class="form-control" type="number" min="0" step="0.01" placeholder="Enter Total Amount" />
+                    <input asp-for="Claim.TotalAmount" class="form-control" type="number" min="0" step="0.01" placeholder="Total Amount" readonly />
                 </div>
                 <span asp-validation-for="Claim.TotalAmount" class="text-danger"></span>
             </div>
@@ -85,4 +85,13 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function calculateTotalAmount() {
+            const hoursWorked = parseFloat(document.querySelector('input[name="Claim.HoursWorked"]').value) || 0;
+            const hourlyRate = parseFloat(document.querySelector('input[name="Claim.HourlyRate"]').value) || 0;
+            const totalAmount = hoursWorked * hourlyRate;
+            document.querySelector('input[name="Claim.TotalAmount"]').value = totalAmount.toFixed(2);
+        }
+    </script>
 }
