@@ -11,18 +11,15 @@
         var currentUser = await UserManager.GetUserAsync(User);
         if (currentUser != null)
         {
-            // Get the user's roles
-            var roles = await UserManager.GetRolesAsync(currentUser);
+            // Get the user's first name and last name
+            var userNameDisplay = $"{currentUser.FirstName} {currentUser.LastName}";
 
-            // Determine the role to display; default to "User" if none are found
-            var roleToDisplay = roles.FirstOrDefault() ?? "User";
-
-            // Create the dropdown with the dynamic role label
+            // Create the dropdown with the user's name
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle text-dark" href="#" id="roleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    @roleToDisplay
+                <a class="nav-link dropdown-toggle text-dark" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    @userNameDisplay
                 </a>
-                <ul class="dropdown-menu" aria-labelledby="roleDropdown">
+                <ul class="dropdown-menu" aria-labelledby="userDropdown">
                     <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a></li>
                     <li><hr class="dropdown-divider" /></li>
                     <li>
