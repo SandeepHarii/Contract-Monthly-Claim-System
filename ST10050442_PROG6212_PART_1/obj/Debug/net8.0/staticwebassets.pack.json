@@ -253,6 +253,10 @@
       "PackagePath": "staticwebassets\\uploads\\ICE Task 1.pdf"
     },
     {
+      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Packing_Slip_Order12345.docx",
+      "PackagePath": "staticwebassets\\uploads\\Packing_Slip_Order12345.docx"
+    },
+    {
       "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf",
       "PackagePath": "staticwebassets\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf"
     },
@@ -267,6 +271,10 @@
     {
       "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_4.pdf",
       "PackagePath": "staticwebassets\\uploads\\ST10050442_PROG6212_ICE_Task_4.pdf"
+    },
+    {
+      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Stock_Level_Report_August2024.xlsx",
+      "PackagePath": "staticwebassets\\uploads\\Stock_Level_Report_August2024.xlsx"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ST10050442_PROG6212_PART_1.Microsoft.AspNetCore.StaticWebAssets.props",

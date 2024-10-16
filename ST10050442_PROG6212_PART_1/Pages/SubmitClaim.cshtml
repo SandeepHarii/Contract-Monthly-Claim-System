@@ -57,10 +57,12 @@
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.SupportingDocument" class="control-label">Upload Supporting Document</label>
                 <div class="input-with-icon">
-                    <input asp-for="Claim.SupportingDocument" class="form-control-file" type="file" />
+                    <input asp-for="Claim.SupportingDocument" class="form-control-file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.txt" />
                 </div>
+                <small class="text-muted">Maximum file size: 5MB. Accepted formats: .pdf, .doc, .docx, .xls, .xlsx, .jpg, .jpeg, .png, .zip, .txt.</small>
                 <span asp-validation-for="Claim.SupportingDocument" class="text-danger"></span>
             </div>
+
 
             <div class="form-group" style="margin-bottom: 20px;">
                 <label asp-for="Claim.Description" class="control-label">Description</label>

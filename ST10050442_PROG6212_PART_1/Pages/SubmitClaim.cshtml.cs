@@ -66,14 +66,34 @@ namespace ST10050442_PROG6212_PART_1.Pages
             public string Description { get; set; }
         }
 
-        public async Task<IActionResult> OnPostSubmitAsync()
+        public async Task<IActionResult> OnPostAsync()
         {
+            if (Claim.SupportingDocument != null)
+            {
+                // Restrict file size to 5MB (5 * 1024 * 1024 bytes)
+                const long fileSizeLimit = 5 * 1024 * 1024;
+                if (Claim.SupportingDocument.Length > fileSizeLimit)
+                {
+                    _logger.LogWarning("File size exceeds the 5MB limit: {FileSize} bytes.", Claim.SupportingDocument.Length);
+                    ModelState.AddModelError("Claim.SupportingDocument", "File size must be 5MB or less.");
+                }
+
+                // Restrict file types to PDF, DOCX, XLSX, etc.
+                var allowedFileTypes = new[] { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".jpg", ".jpeg", ".png", ".zip", ".txt" };
+                var fileExtension = Path.GetExtension(Claim.SupportingDocument.FileName).ToLower();
+                if (!allowedFileTypes.Contains(fileExtension))
+                {
+                    _logger.LogWarning("Invalid file type: {FileExtension}. Allowed types: {AllowedFileTypes}", fileExtension, string.Join(", ", allowedFileTypes));
+                    ModelState.AddModelError("Claim.SupportingDocument", "Only .pdf, .doc, .docx, .xls, .xlsx, .jpg, .jpeg, .png, .zip, and .txt file types are allowed.");
+                }
+            }
+
             if (!ModelState.IsValid)
             {
-                _logger.LogWarning("Model state is invalid.");
+                _logger.LogWarning("Model state is invalid during file upload.");
                 foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
                 {
-                    _logger.LogWarning(error.ErrorMessage);
+                    _logger.LogWarning("Validation Error: {ErrorMessage}", error.ErrorMessage);
                 }
                 return Page();
             }
@@ -84,9 +104,19 @@ namespace ST10050442_PROG6212_PART_1.Pages
             {
                 filePath = Path.Combine("wwwroot/uploads/", Claim.SupportingDocument.FileName);
 
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                try
                 {
-                    await Claim.SupportingDocument.CopyToAsync(stream);
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await Claim.SupportingDocument.CopyToAsync(stream);
+                    }
+                    _logger.LogInformation("File successfully uploaded to: {FilePath}", filePath);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "An error occurred while saving the uploaded file.");
+                    ErrorMessage = $"An error occurred while saving the file: {ex.Message}";
+                    return Page();
                 }
             }
 
@@ -126,6 +156,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                     }
                 }
 
+                // Detailed logging statement for SQL insert
                 _logger.LogInformation("***************************************************************************************************");
                 _logger.LogInformation("Passed SQL insert: " +
                     "\nStaffID: {StaffID}, " +

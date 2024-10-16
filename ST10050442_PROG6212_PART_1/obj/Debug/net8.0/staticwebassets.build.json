@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "zZAEx1FFeJ/vdFtfQLJZqK6/lhlXgtJomd2h9H+9RQc=",
+  "Hash": "cUydRX7/KpebE599qrmU0ETNpuGiTGJKfeoq4PGb/qg=",
   "Source": "ST10050442_PROG6212_PART_1",
   "BasePath": "_content/ST10050442_PROG6212_PART_1",
   "Mode": "Default",
@@ -2373,6 +2373,25 @@
       "OriginalItemSpec": "wwwroot\\uploads\\ICE Task 1.pdf"
     },
     {
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Packing_Slip_Order12345.docx",
+      "SourceId": "ST10050442_PROG6212_PART_1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
+      "BasePath": "_content/ST10050442_PROG6212_PART_1",
+      "RelativePath": "uploads/Packing_Slip_Order12345.docx",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\Packing_Slip_Order12345.docx"
+    },
+    {
       "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_ADDB7311_Assignment_2.pdf",
       "SourceId": "ST10050442_PROG6212_PART_1",
       "SourceType": "Discovered",
@@ -2447,6 +2466,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_4.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Stock_Level_Report_August2024.xlsx",
+      "SourceId": "ST10050442_PROG6212_PART_1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
+      "BasePath": "_content/ST10050442_PROG6212_PART_1",
+      "RelativePath": "uploads/Stock_Level_Report_August2024.xlsx",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\Stock_Level_Report_August2024.xlsx"
     }
   ]
 }
