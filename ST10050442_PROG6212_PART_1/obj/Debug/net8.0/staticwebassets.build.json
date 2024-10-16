@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "cUydRX7/KpebE599qrmU0ETNpuGiTGJKfeoq4PGb/qg=",
+  "Hash": "oyfTwyc6w3i8p14lYZe19Fktidg0Py16Mt9iz0T/tyQ=",
   "Source": "ST10050442_PROG6212_PART_1",
   "BasePath": "_content/ST10050442_PROG6212_PART_1",
   "Mode": "Default",
@@ -2371,6 +2371,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\ICE Task 1.pdf"
+    },
+    {
+      "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\m3J9Lr.jpg",
+      "SourceId": "ST10050442_PROG6212_PART_1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\",
+      "BasePath": "_content/ST10050442_PROG6212_PART_1",
+      "RelativePath": "uploads/m3J9Lr.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\m3J9Lr.jpg"
     },
     {
       "Identity": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\Packing_Slip_Order12345.docx",
