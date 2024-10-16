@@ -13,82 +13,83 @@
     <link rel="stylesheet" href="~/css/site.css">
 </head>
 <body>
-    <div class="container my-5">
-        <h2 class="text-primary text-center">Claim for First Approval</h2>
-        <hr class="mb-4" />
+    <div class="table-container">
+        <div class="claim-table">
+            <h2 class="text-primary">Claim Review - Academic Manager</h2>
+            <hr class="mb-4" />
+            
+                <!-- Alert message for approval or rejection -->
+                @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                {
+                    <div class="alert @(Model.IsApproved ? "alert-success" : "alert-danger")" role="alert">
+                        @Model.StatusMessage
+                    </div>
+                }
 
-        <!-- Alert message for approval or rejection -->
-        @if (!string.IsNullOrEmpty(Model.StatusMessage))
-        {
-            <div class="alert @(Model.IsApproved ? "alert-success" : "alert-danger")" role="alert">
-                @Model.StatusMessage
-            </div>
-        }
+                @if (Model.Claims.Count == 0)
+                {
+                    <div class="alert alert-warning text-center" role="alert">
+                        No claims need to be approved/rejected.
+                    </div>
+                }
+                else
+                {
 
-        @if (Model.Claims.Count == 0)
-        {
-            <div class="alert alert-warning text-center" role="alert">
-                No claims need to be approved/rejected.
+                        <table class="track-table">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Claim ID</th>
+                                    <th>Full Name</th>
+                                    <th>Hours Worked</th>
+                                    <th>Total Amount</th>
+                                    <th>Description</th>
+                                    <th>Supporting Document</th>
+                                    <th>Claim Submission Date</th>
+                                    <th>First Approval Status</th>
+                                    <th>Second Approval Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var claim in Model.Claims)
+                                {
+                                    <tr class="record-row">
+                                        <td>@claim.ClaimID</td>
+                                        <td>@claim.FirstName @claim.LastName</td>
+                                        <td>@claim.HoursWorked</td>
+                                        <td>@claim.TotalAmount.ToString("C")</td> <!-- Format as currency -->
+                                        <td>@claim.Description</td>
+                                        <td>
+                                            <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">View Document</a>
+                                        </td>
+                                        <td>@claim.ClaimSubmissionDate.ToShortDateString()</td>
+                                        <td><span class="status-label @(claim.FirstApprovalStatus?.ToLower())">@claim.FirstApprovalStatus</span></td>
+                                        <td><span class="status-label @(claim.SecondApprovalStatus?.ToLower())">@claim.SecondApprovalStatus</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="10" class="text-center">
+                                            <form method="post" class="d-inline">
+                                                <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                                <button type="submit" name="action" value="approve" class="btn btn-success btn-sm mx-3 btn-hover">Approve</button>
+                                            </form>
+                                            <form method="post" class="d-inline">
+                                                <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                                <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm mx-3 btn-hover">Reject</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                }
+
+                <p></p>
+
+                <div class="d-flex gap-3">
+                    <a class="btn btn-outline-primary rounded flex-grow-1" href="/AcademicManager" role="button">Back</a>
+                </div>
+
             </div>
-        }
-        else
-        {
-            <table class="table table-striped table-bordered table-hover">
-                <thead class="thead-dark">
-                    <tr>
-                        <th>Claim ID</th>
-                        <th>Staff ID</th>
-                        <th>Full Name</th>
-                        <th>Hours Worked</th>
-                        <th>Total Amount</th>
-                        <th>Description</th>
-                        <th>Supporting Document</th>
-                        <th>Claim Submission Date</th>
-                        <th>First Approver Name</th>
-                        <th>First Approval Status</th>
-                        <th>First Approval Date</th>
-                        <th>Second Approver Name</th>
-                        <th>Second Approval Status</th>
-                        <th>Second Approval Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var claim in Model.Claims)
-                    {
-                        <tr class="record-row">
-                            <td>@claim.ClaimID</td>
-                            <td>@claim.StaffID</td>
-                            <td>@claim.FirstName @claim.LastName</td>
-                            <td>@claim.HoursWorked</td>
-                            <td>@claim.TotalAmount.ToString("C")</td> <!-- Format as currency -->
-                            <td>@claim.Description</td>
-                            <td>
-                                <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">View Document</a>
-                            </td>
-                            <td>@claim.ClaimSubmissionDate.ToShortDateString()</td>
-                            <td>@claim.FirstApproverName</td>
-                            <td>@claim.FirstApprovalStatus</td>
-                            <td>@claim.FirstApprovalDate?.ToShortDateString()</td>
-                            <td>@claim.SecondApproverName</td>
-                            <td>@claim.SecondApprovalStatus</td>
-                            <td>@claim.SecondApprovalDate?.ToShortDateString()</td>
-                        </tr>
-                        <tr>
-                            <td colspan="11" class="text-center">
-                                <form method="post" class="d-inline">
-                                    <input type="hidden" name="claimId" value="@claim.ClaimID" />
-                                    <button type="submit" name="action" value="approve" class="btn btn-success btn-sm mx-3 btn-hover">Approve</button>
-                                </form>
-                                <form method="post" class="d-inline">
-                                    <input type="hidden" name="claimId" value="@claim.ClaimID" />
-                                    <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm mx-3 btn-hover">Reject</button>
-                                </form>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
-    </div>
+
+        </div>
 </body>
 </html>

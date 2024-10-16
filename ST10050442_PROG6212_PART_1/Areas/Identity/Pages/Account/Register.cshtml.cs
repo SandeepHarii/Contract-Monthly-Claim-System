@@ -90,19 +90,29 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
 
         public async Task OnGetAsync(string returnUrl = null)
         {
+            _logger.LogInformation("OnGetAsync called with returnUrl: {ReturnUrl}", returnUrl);
+            Console.WriteLine("---");
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+            _logger.LogDebug("External logins retrieved: {ExternalLoginsCount} items", ExternalLogins.Count);
+            Console.WriteLine("***");
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            _logger.LogInformation("OnPostAsync called with returnUrl: {ReturnUrl}", returnUrl);
+            Console.WriteLine("---");
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+            _logger.LogDebug("External logins retrieved: {ExternalLoginsCount} items", ExternalLogins.Count);
+            Console.WriteLine("***");
 
             if (ModelState.IsValid)
             {
-                // Get the next available StaffID from the database
+                _logger.LogDebug("Model state is valid. Retrieving next available StaffID.");
+                Console.WriteLine("---");
                 int newStaffID = await GetNextStaffIDAsync();
+                _logger.LogInformation("New StaffID generated: {StaffID}", newStaffID);
 
                 var user = new ApplicationUser
                 {
@@ -116,16 +126,21 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                 };
 
                 var result = await _userManager.CreateAsync(user, Input.Password);
+                _logger.LogInformation("User creation result: {Succeeded}", result.Succeeded);
+                Console.WriteLine("***");
 
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User created a new account with password.");
+                    Console.WriteLine("---");
 
                     // Set User Role
                     await _userManager.AddToRoleAsync(user, "Lecturer");
+                    _logger.LogInformation("Role 'Lecturer' assigned to user with StaffID: {StaffID}", user.StaffID);
 
                     // Insert lecturer details into the Lecturer table
                     await InsertLecturerIntoDatabase(user);
+                    Console.WriteLine("***");
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
@@ -138,6 +153,8 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
 
                     await _emailSender.SendEmailAsync(Input.EmailAddress, "Confirm your email",
                         $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    _logger.LogInformation("Email confirmation link sent to {Email}", Input.EmailAddress);
+                    Console.WriteLine("---");
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
@@ -146,15 +163,21 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
                     else
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
+                        _logger.LogInformation("User signed in: {UserName}", user.UserName);
+                        Console.WriteLine("***");
                         return LocalRedirect(returnUrl);
                     }
                 }
                 foreach (var error in result.Errors)
                 {
+                    _logger.LogWarning("Error creating user: {Error}", error.Description);
+                    Console.WriteLine("---");
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
             }
 
+            _logger.LogWarning("Model state invalid, redisplaying the form.");
+            Console.WriteLine("***");
             // If we got this far, something failed, redisplay form
             return Page();
         }
@@ -162,61 +185,73 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
         private async Task<int> GetNextStaffIDAsync()
         {
             int nextStaffID = 1; // Default value if the table is empty
-
-            // SQL connection string to your database
             string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
 
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string query = "SELECT ISNULL(MAX(StaffID), 0) + 1 FROM Lecturer";
-
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    var result = await command.ExecuteScalarAsync();
-                    nextStaffID = Convert.ToInt32(result);
+                    await connection.OpenAsync();
+                    _logger.LogInformation("Database connection opened successfully for StaffID retrieval.");
+                    Console.WriteLine("---");
+
+                    string query = "SELECT ISNULL(MAX(StaffID), 0) + 1 FROM Lecturer";
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        var result = await command.ExecuteScalarAsync();
+                        nextStaffID = Convert.ToInt32(result);
+                        _logger.LogDebug("Next StaffID fetched from database: {StaffID}", nextStaffID);
+                        Console.WriteLine("***");
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception while retrieving next StaffID: {Message}", ex.Message);
+                Console.WriteLine("---");
             }
 
             return nextStaffID;
         }
 
-
         private async Task InsertLecturerIntoDatabase(ApplicationUser user)
         {
             string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
 
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string query = "INSERT INTO Lecturer (StaffID, firstName, lastName, phoneNumber, EmailAddress, nqfLevel, PasswordHash, ConfirmPassword) " +
-                               "VALUES (@StaffID, @FirstName, @LastName, @PhoneNumber, @EmailAddress, @NQFLevel, @PasswordHash, @ConfirmPassword)";
-
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    command.Parameters.AddWithValue("@StaffID", user.StaffID);
-                    command.Parameters.AddWithValue("@FirstName", user.FirstName);
-                    command.Parameters.AddWithValue("@LastName", user.LastName);
-                    command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
-                    command.Parameters.AddWithValue("@EmailAddress", user.Email);
-                    command.Parameters.AddWithValue("@NQFLevel", user.NQFLevel);
-                    command.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
-                    command.Parameters.AddWithValue("@ConfirmPassword", Input.ConfirmPassword);
+                    await connection.OpenAsync();
+                    _logger.LogInformation("Database connection opened successfully for inserting lecturer.");
+                    Console.WriteLine("---");
 
-                    try
+                    string query = "INSERT INTO Lecturer (StaffID, firstName, lastName, phoneNumber, EmailAddress, nqfLevel, PasswordHash, ConfirmPassword) " +
+                                   "VALUES (@StaffID, @FirstName, @LastName, @PhoneNumber, @EmailAddress, @NQFLevel, @PasswordHash, @ConfirmPassword)";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        command.Parameters.AddWithValue("@StaffID", user.StaffID);
+                        command.Parameters.AddWithValue("@FirstName", user.FirstName);
+                        command.Parameters.AddWithValue("@LastName", user.LastName);
+                        command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
+                        command.Parameters.AddWithValue("@EmailAddress", user.Email);
+                        command.Parameters.AddWithValue("@NQFLevel", user.NQFLevel);
+                        command.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
+                        command.Parameters.AddWithValue("@ConfirmPassword", Input.ConfirmPassword);
+
                         await command.ExecuteNonQueryAsync();
-                    }
-                    catch (SqlException ex)
-                    {
-                        Console.WriteLine($"SQL Exception: {ex.Message}");
+                        _logger.LogInformation("Lecturer details inserted into the database successfully for StaffID: {StaffID}", user.StaffID);
+                        Console.WriteLine("***");
                     }
                 }
             }
+            catch (SqlException ex)
+            {
+                _logger.LogError("SQL Exception while inserting lecturer into database: {Message}", ex.Message);
+                Console.WriteLine("---");
+            }
         }
-
 
         private IUserEmailStore<ApplicationUser> GetEmailStore()
         {
@@ -226,5 +261,6 @@ namespace ST10050442_PROG6212_PART_1.Areas.Identity.Pages.Account
             }
             return emailStore;
         }
+
     }
 }

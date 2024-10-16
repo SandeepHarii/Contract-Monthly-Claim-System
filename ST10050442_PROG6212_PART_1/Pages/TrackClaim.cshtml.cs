@@ -45,7 +45,7 @@ namespace ST10050442_PROG6212_PART_1.Pages
                             c.HoursWorked, 
                             c.HourlyRate, 
                             c.TotalAmount, 
-                            c.SupportingDocument, 
+                            RTRIM(SUBSTRING(c.SupportingDocument, 17, LEN(c.SupportingDocument) - 16)) AS SupportingDocument,
                             c.Description
                         FROM 
                             Claims c
@@ -81,7 +81,6 @@ namespace ST10050442_PROG6212_PART_1.Pages
                                     Description = reader.IsDBNull(14) ? null : reader.GetString(14) // Description
                                 };
 
-
                                 // Log claim details for debugging
                                 LogClaimDetails(claim);
 
@@ -89,6 +88,12 @@ namespace ST10050442_PROG6212_PART_1.Pages
                             }
                         }
                     }
+                }
+
+                // Update Final Approval Status for all claims after loading
+                foreach (var claim in Claims)
+                {
+                    await UpdateFinalApprovalStatus(claim.ClaimID);
                 }
             }
             catch (Exception ex)
@@ -108,6 +113,33 @@ namespace ST10050442_PROG6212_PART_1.Pages
             }
 
             throw new InvalidOperationException("StaffID not found in session.");
+        }
+
+        private async Task UpdateFinalApprovalStatus(int claimId)
+        {
+            string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string updateQuery = @"
+                   UPDATE Claims
+                   SET FinalApprovalStatus = 
+                       CASE 
+                           WHEN FirstApprovalStatus = 'Rejected' OR SecondApprovalStatus = 'Rejected' THEN 'Rejected'
+                           WHEN FirstApprovalStatus = 'Approved' AND SecondApprovalStatus = 'Approved' THEN 'Approved'
+                           WHEN FirstApprovalStatus = 'Pending' OR SecondApprovalStatus = 'Pending' THEN 'Pending'
+                           ELSE 'Pending' -- Default case if none of the above conditions are met
+                       END
+                   WHERE ClaimID = @ClaimID
+                ";
+
+                using (SqlCommand command = new SqlCommand(updateQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaimID", claimId); // Use the specific ClaimID
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
         }
 
         private void LogClaimDetails(ClaimData claim)

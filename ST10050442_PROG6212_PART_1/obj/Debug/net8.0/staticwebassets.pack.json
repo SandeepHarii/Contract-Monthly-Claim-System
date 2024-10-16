@@ -265,6 +265,10 @@
       "PackagePath": "staticwebassets\\uploads\\ST10050442_PROG6212_ICE_Task_3.pdf"
     },
     {
+      "Id": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\wwwroot\\uploads\\ST10050442_PROG6212_ICE_Task_4.pdf",
+      "PackagePath": "staticwebassets\\uploads\\ST10050442_PROG6212_ICE_Task_4.pdf"
+    },
+    {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ST10050442_PROG6212_PART_1.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },

@@ -13,81 +13,80 @@
     <link rel="stylesheet" href="~/css/site.css">
 </head>
 <body>
-    <div class="container">
-            <!-- Claim Table -->
-            <div class="claim-table">
-                <h2 class="text-primary">Track Your Claims</h2>
-                <hr />
-                <div class="table-container">
-                    <table class="track-table">
-                        <thead>
+    <div class="table-container">
+        <!-- Claim Table -->
+        <div class="claim-table">
+            <h2 class="text-primary">Track Your Claims</h2>
+            <hr />
+           
+                <table class="track-table">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Date Submitted</th>
+                            <th>First Approval Status</th>
+                            <th>First Approval Date</th>
+                            <th>Second Approval Status</th>
+                            <th>Second Approval Date</th>
+                            <th>Final Approval Status</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model.Claims)
+                        {
                             <tr>
-                                <th>Claim ID</th>
-                                <th>Date Submitted</th>
-                                <th>First Approval Status</th>
-                                <th>First Approval Date</th>
-                                <th>Second Approval Status</th>
-                                <th>Second Approval Date</th>
-                                <th>Final Approval Status</th>
-                                <th>Description</th>
-                                <th>Action</th>
+                                <td>@claim.ClaimID</td>
+                                <td>@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</td>
+                                <td><span class="status-label @(claim.FirstApprovalStatus?.ToLower())">@claim.FirstApprovalStatus</span></td>
+                                <td>@(claim.FirstApprovalDate.HasValue ? claim.FirstApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                                <td><span class="status-label @(claim.SecondApprovalStatus?.ToLower())">@claim.SecondApprovalStatus</span></td>
+                                <td>@(claim.SecondApprovalDate.HasValue ? claim.SecondApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                                <td><span class="status-label @(claim.FinalApprovalStatus?.ToLower())">@claim.FinalApprovalStatus</span></td>
+                                <td>@claim.Description</td>
+                                <td>
+                                    <button class="btn-action" onclick="toggleDetails('@claim.ClaimID')">View</button>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var claim in Model.Claims)
-                            {
-                                <tr>
-                                    <td>@claim.ClaimID</td>
-                                    <td>@claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</td>
-                                    <td><span class="status-label @(claim.FirstApprovalStatus?.ToLower())">@claim.FirstApprovalStatus</span></td>
-                                    <td>@(claim.FirstApprovalDate.HasValue ? claim.FirstApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
-                                    <td><span class="status-label @(claim.SecondApprovalStatus?.ToLower())">@claim.SecondApprovalStatus</span></td>
-                                    <td>@(claim.SecondApprovalDate.HasValue ? claim.SecondApprovalDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
-                                    <td><span class="status-label @(claim.FinalApprovalStatus?.ToLower())">@claim.FinalApprovalStatus</span></td>
-                                    <td>@claim.Description</td>
-                                    <td>
-                                        <button class="view-button" onclick="toggleDetails('@claim.ClaimID')">View</button>
-                                    </td>
-                                </tr>
-                                <tr id="details-@claim.ClaimID" class="details-section">
-                                    <td colspan="9">
-                                        <button class="close-button" onclick="toggleDetails('@claim.ClaimID')">×</button>
-                                        <h2>Claim Details</h2>
-                                        <hr />
-                                        <p><strong>Claim ID:</strong> @claim.ClaimID</p>
-                                        <hr />
-                                        <p><strong>First Name:</strong> @Html.Raw(claim.FirstName)</p>
-                                        <hr />
-                                        <p><strong>Last Name:</strong> @Html.Raw(claim.LastName)</p>
-                                        <hr />
-                                        <p><strong>Hours Worked:</strong> @claim.HoursWorked Hours</p>
-                                        <hr />
-                                        <p><strong>Hourly Rate:</strong> R @claim.HourlyRate</p>
-                                        <hr />
-                                        <p><strong>Total Amount:</strong> R @claim.TotalAmount</p>
-                                        <hr />
-                                        <p><strong>Date Submitted:</strong> @claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</p>
-                                        <hr />
-                                        <p><strong>Final Approval Status:</strong> @claim.FinalApprovalStatus</p>
-                                        <hr />
-                                        <p><strong>Supporting Document:</strong> @Html.Raw(claim.SupportingDocument)</p>
-                                        <hr />
-                                        <p><strong>Description:</strong> @Html.Raw(claim.Description)</p>
-                                        <hr />
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
+                            <tr id="details-@claim.ClaimID" class="details-section">
+                                <td colspan="9">
+                                    <button class="close-button" onclick="toggleDetails('@claim.ClaimID')">×</button>
+                                    <h3>Claim Details</h3>
+                                    <hr />
+                                    <p><strong>Claim ID:</strong> @claim.ClaimID</p>
+                                    <hr />
+                                    <p><strong>First Name:</strong> @claim.FirstName</p>
+                                    <hr />
+                                    <p><strong>Last Name:</strong> @claim.LastName</p>
+                                    <hr />
+                                    <p><strong>Hours Worked:</strong> @claim.HoursWorked Hours</p>
+                                    <hr />
+                                    <p><strong>Hourly Rate:</strong> R @claim.HourlyRate</p>
+                                    <hr />
+                                    <p><strong>Total Amount:</strong> R @claim.TotalAmount</p>
+                                    <hr />
+                                    <p><strong>Date Submitted:</strong> @claim.ClaimSubmissionDate.ToString("yyyy-MM-dd")</p>
+                                    <hr />
+                                    <p><strong>Final Approval Status:</strong> <span class="status-label @(claim.FinalApprovalStatus?.ToLower())">@claim.FinalApprovalStatus</span></p>
+                                    <hr />
+                                    <p><strong>Supporting Document:</strong> <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">@claim.SupportingDocument</a></p>
+                                    <hr />
+                                    <p><strong>Description:</strong> @claim.Description</p>
+                                    <hr />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
 
-                    <div class="d-flex gap-3">
-                        <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
-                    </div>
-
+                <p></p>
+                <div class="d-flex gap-3">
+                    <a class="btn btn-outline-primary rounded flex-grow-1" href="/Lecturer" role="button">Back</a>
                 </div>
-            </div>
 
-            
+            </div>
+      
     </div>
 
     <script>

@@ -5,38 +5,41 @@
 }
 
 <div class="container mx-auto">
-<!-- Hero Section -->
-<section class="hero">
-    <div class="hero-content">
-        <h1>Welcome to CMCS</h1>
-        <p>Empowering you to get paid for your efforts.</p>
-        <!--<a href="/Lecturer" class="btn btn-primary rounded">Lecturer</a>
-        <a href="/ProgramCoordinator" class="btn btn-primary rounded">Program Coordinator</a>
-        <a href="/AcademicManager" class="btn btn-primary rounded">Academic Manager</a>-->
-    </div>
-</section>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to CMCS</h1>
+            <p>Empowering you to get paid for your efforts.</p>
+            <!--<a href="/Lecturer" class="btn btn-primary rounded">Lecturer</a>
+            <a href="/ProgramCoordinator" class="btn btn-primary rounded">Program Coordinator</a>
+            <a href="/AcademicManager" class="btn btn-primary rounded">Academic Manager</a>-->
+        </div>
+    </section>
 
-<!-- Feature Cards -->
+    <!-- Feature Cards -->
     <div class="card-container">
         <div class="card">
             <div class="card-icon">
-            <i class="bx bx-user"></i>
+                <i class="bx bx-log-in"></i> <!-- Relevant icon for Login -->
             </div>
             <div class="card-content">
                 <h2>Login</h2>
                 <p>Access your profile to manage your payments.</p>
-                <a href="/Identity/Account/Login" class="btn btn-outline-primary rounded flex-grow-1">Login</a>
+                <a href="/Identity/Account/Login" class="btn-action">
+                    <i class="bx bx-log-in"></i> Login
+                </a>
             </div>
         </div>
         <div class="card">
             <div class="card-icon">
-            <i class="bx bx-user-plus"></i>
-                
+                <i class="bx bx-user-plus"></i> <!-- Relevant icon for Register -->
             </div>
             <div class="card-content">
                 <h2>Register</h2>
                 <p>Create a new profile and get started.</p>
-                <a href="/Identity/Account/Register" class="btn btn-outline-primary rounded flex-grow-1">Register</a>
+                <a href="/Identity/Account/Register" class="btn-action">
+                    <i class="bx bx-user-plus"></i> Register
+                </a>
             </div>
         </div>
     </div>

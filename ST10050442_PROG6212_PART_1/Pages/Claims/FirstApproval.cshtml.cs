@@ -56,6 +56,9 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
 
         private async Task FetchClaimsAsync()
         {
+            var user = await _userManager.GetUserAsync(User); // Get the currently logged-in user
+            int loggedInStaffID = user.StaffID; // Assuming that the StaffID property exists in your ApplicationUser class
+
             string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
 
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -63,23 +66,27 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
                 await connection.OpenAsync();
                 string query = @"
                     SELECT 
-                    c.ClaimID, 
-                    c.StaffID, 
-                    l.FirstName + ' ' + l.LastName AS SubmitterName, 
-                    c.HoursWorked, 
-                    c.TotalAmount, 
-                    RTRIM(SUBSTRING(c.SupportingDocument, 17, LEN(c.SupportingDocument) - 16)) AS SupportingDocument,
-                    c.ClaimSubmissionDate, 
-                    c.FirstApprovalStatus, 
-                    c.FirstApprovalDate, 
-                    c.Description, 
-                    c.FirstApproverName
-                FROM Claims c
-                JOIN Lecturer l ON c.StaffID = l.StaffID
-                WHERE FirstApprovalStatus = 'Pending';";
+                        c.ClaimID, 
+                        c.StaffID, 
+                        l.FirstName + ' ' + l.LastName AS SubmitterName, 
+                        c.HoursWorked, 
+                        c.TotalAmount, 
+                        RTRIM(SUBSTRING(c.SupportingDocument, 17, LEN(c.SupportingDocument) - 16)) AS SupportingDocument,
+                        c.ClaimSubmissionDate, 
+                        c.FirstApprovalStatus, 
+                        c.FirstApprovalDate, 
+                        c.Description, 
+                        c.FirstApproverName
+                    FROM Claims c
+                    JOIN Lecturer l ON c.StaffID = l.StaffID
+                    WHERE FirstApprovalStatus = 'Pending'
+                    AND c.StaffID <> @StaffID;
+                ";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
+                    command.Parameters.AddWithValue("@StaffID", loggedInStaffID); // Add the parameter to exclude the logged-in user's claims
+
                     using (SqlDataReader reader = await command.ExecuteReaderAsync())
                     {
                         while (await reader.ReadAsync())

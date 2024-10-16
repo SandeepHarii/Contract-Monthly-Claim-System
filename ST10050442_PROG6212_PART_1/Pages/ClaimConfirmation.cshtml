@@ -1,17 +1,32 @@
 ﻿@page
 @model ST10050442_PROG6212_PART_1.Pages.ClaimConfirmationModel
+
 @{
-
     ViewData["Title"] = "Claim Confirmation";
-
 }
 
-<div class="container">
-    
-    <div class="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper text-center">
+            <h2 class="text-primary mb-4">Your Claim Has Been Submitted!</h2>
 
-        <h2 class="text-primary">Your Claim Has Been Submitted!</h2>
+            <p class="lead mb-4">Thank you for your submission. You can either submit another claim or track your existing claims below.</p>
 
+            <div class="btn-group" role="group" aria-label="Claim Actions">
+                <a href="./SubmitClaim" class="btn-action">
+                    <i class="bx bx-plus"></i> Submit New Claim
+                </a>
+                <a href="./TrackClaim" class="btn-action">
+                    <i class="bx bx-search"></i> Track/View All Claims
+                </a>
+            </div>
+        </div>
     </div>
-
-</div>
+</body>
+</html>
