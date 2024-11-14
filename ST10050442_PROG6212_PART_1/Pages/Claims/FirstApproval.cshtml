@@ -9,6 +9,41 @@
         <h2 class="text-primary">Approve/Reject Claims</h2>
         <hr class="mb-4" />
 
+        <!-- Filter Form -->
+        <form method="get">
+            <div class="filter-section">
+                <label>Status:</label>
+                <select name="FilterStatus" asp-for="FilterStatus">
+                    <option value="">All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <label>Start Date:</label>
+                <input type="date" asp-for="FilterStartDate" />
+
+                <label>End Date:</label>
+                <input type="date" asp-for="FilterEndDate" />
+
+                <label>Name:</label>
+                <input type="text" asp-for="FilterName" placeholder="Search by Name" />
+
+                <label>Staff ID:</label>
+                <input type="text" asp-for="FilterStaffID" placeholder="Search by Staff ID" />
+
+                <label>Hours Worked:</label>
+                <input type="number" asp-for="FilterHoursWorked" step="any" placeholder="Search by Hours Worked" />
+
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+            </div>
+        </form>
+
+        <!-- Clear Filters Button -->
+        <form method="get" class="mt-3">
+            <button type="submit" class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+        </form>
+
         <!-- Alert message for approval or rejection -->
         @if (!string.IsNullOrEmpty(Model.StatusMessage))
         {
@@ -25,64 +60,70 @@
         }
         else
         {
-            
-                <table class="track-table">
-                    <thead>
-                        <tr>
-                            <th>Claim ID</th>
-                            <th>Staff ID</th>
-                            <th>Full Name</th>
-                            <th>Hours Worked</th>
-                            <th>Total Amount</th>
-                            <th>Description</th>
-                            <th>Supporting Document</th>
-                            <th>Claim Submission Date</th>
-                            <th>First Approver Name</th>
-                            <th>First Approval Status</th>
-                            <th>First Approval Date</th>
+            <table class="track-table">
+                <thead>
+                    <tr>
+                        <th>Claim ID</th>
+                        <th>Staff ID</th>
+                        <th>Full Name</th>
+                        <th>Hours Worked</th>
+                        <th>Total Amount</th>
+                        <th>Description</th>
+                        <th>Supporting Document</th>
+                        <th>Claim Submission Date</th>
+                        <th>First Approver Name</th>
+                        <th>First Approval Status</th>
+                        <th>First Approval Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in Model.Claims)
+                    {
+                        <tr class="record-row">
+                            <td>@claim.ClaimID</td>
+                            <td>@claim.StaffID</td>
+                            <td>@claim.FirstName @claim.LastName</td>
+                            <td>@claim.HoursWorked</td>
+                            <td>@claim.TotalAmount.ToString("C")</td> <!-- Format as currency -->
+                            <td>@claim.Description</td>
+                            <td>
+                                <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">View Document</a>
+                            </td>
+                            <td>@claim.ClaimSubmissionDate.ToShortDateString()</td>
+                            <td>@claim.FirstApproverName</td>
+                            <td><span class="status-label @(claim.FirstApprovalStatus?.ToLower())">@claim.FirstApprovalStatus</span></td>
+                            <td>@claim.FirstApprovalDate?.ToShortDateString()</td> <!-- Display date or 'N/A' if null -->
                         </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var claim in Model.Claims)
-                        {
-                            <tr class="record-row">
-                                <td>@claim.ClaimID</td>
-                                <td>@claim.StaffID</td>
-                                <td>@claim.FirstName @claim.LastName</td>
-                                <td>@claim.HoursWorked</td>
-                                <td>@claim.TotalAmount.ToString("C")</td> <!-- Format as currency -->
-                                <td>@claim.Description</td>
-                                <td>
-                                    <a href="~/uploads/@claim.SupportingDocument" target="_blank" class="text-primary">View Document</a>
-                                </td>
-                                <td>@claim.ClaimSubmissionDate.ToShortDateString()</td>
-                                <td>@claim.FirstApproverName</td>
-                                <td><span class="status-label @(claim.FirstApprovalStatus?.ToLower())">@claim.FirstApprovalStatus</span></td>
-                                <td>@claim.FirstApprovalDate?.ToShortDateString()</td> <!-- Display date or 'N/A' if null -->
-                            </tr>
-                            <tr>
-                                <td colspan="11" class="text-center">
-                                    <form method="post" class="d-inline">
-                                        <input type="hidden" name="claimId" value="@claim.ClaimID" />
-                                        <button type="submit" name="action" value="approve" class="btn btn-success btn-sm mx-3 btn-hover">Approve</button>
-                                    </form>
-                                    <form method="post" class="d-inline">
-                                        <input type="hidden" name="claimId" value="@claim.ClaimID" />
-                                        <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm mx-3 btn-hover">Reject</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
- 
+                        <tr>
+                            <td colspan="11" class="text-center">
+                                <form method="post" class="d-inline">
+                                    <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                    <button type="submit" name="action" value="approve" class="btn btn-success btn-sm mx-3 btn-hover">Approve</button>
+                                </form>
+                                <form method="post" class="d-inline">
+                                    <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                                    <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm mx-3 btn-hover">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         }
-
-        <p></p>
 
         <div class="d-flex gap-3">
             <a class="btn btn-outline-primary rounded flex-grow-1" href="/ProgramCoordinator" role="button">Back</a>
         </div>
 
     </div>
+
+    <script>
+        function clearFilters() {
+            // Clear the filters by resetting the form
+            document.querySelectorAll('input[type="text"], input[type="date"], input[type="number"], select').forEach(function (input) {
+                input.value = "";
+            });
+        }
+    </script>
+
 </div>

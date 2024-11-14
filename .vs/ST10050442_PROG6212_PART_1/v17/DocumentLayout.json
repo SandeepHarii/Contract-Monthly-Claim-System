@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8A2C45F-9D87-4891-A628-A7E95612B7F6}|UnitTesting\\Tests.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\unittesting\\submitclaimmodeltests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8A2C45F-9D87-4891-A628-A7E95612B7F6}|UnitTesting\\Tests.csproj|solutionrelative:unittesting\\submitclaimmodeltests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\claims\\firstapproval.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\claims\\firstapproval.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\submitclaim.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\submitclaim.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|c:\\users\\sande\\source\\repos\\st10050442_prog6212_part_1 - current\\st10050442_prog6212_part_1\\pages\\claims\\firstapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CC1B7C2-DB93-45E0-8E60-78261BD1F4F3}|ST10050442_PROG6212_PART_1\\ST10050442_PROG6212_PART_1.csproj|solutionrelative:st10050442_prog6212_part_1\\pages\\claims\\firstapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,28 +30,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SubmitClaim.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\SubmitClaim.cshtml.cs",
-              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\SubmitClaim.cshtml.cs",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\SubmitClaim.cshtml.cs",
-              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\SubmitClaim.cshtml.cs",
-              "ViewState": "AgIAALMAAAAAAAAAAAAAAMUAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "FirstApproval.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml.cs",
+              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml.cs",
+              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml.cs",
+              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml.cs",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAuwLoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-16T18:58:54.518Z",
+              "WhenOpened": "2024-11-14T13:01:44.801Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "SubmitClaimModelTests.cs",
-              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\UnitTesting\\SubmitClaimModelTests.cs",
-              "RelativeDocumentMoniker": "UnitTesting\\SubmitClaimModelTests.cs",
-              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\UnitTesting\\SubmitClaimModelTests.cs",
-              "RelativeToolTip": "UnitTesting\\SubmitClaimModelTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-16T18:05:16.603Z",
+              "DocumentIndex": 1,
+              "Title": "FirstApproval.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml",
+              "RelativeDocumentMoniker": "ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml",
+              "ToolTip": "C:\\Users\\Sande\\source\\repos\\ST10050442_PROG6212_PART_1 - Current\\ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml",
+              "RelativeToolTip": "ST10050442_PROG6212_PART_1\\Pages\\Claims\\FirstApproval.cshtml",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAswIEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-10-17T13:08:17.335Z",
               "EditorCaption": ""
             }
           ]

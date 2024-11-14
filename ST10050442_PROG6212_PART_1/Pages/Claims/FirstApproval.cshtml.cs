@@ -7,18 +7,32 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using ST10050442_PROG6212_PART_1.Models;
+using System;
 
 namespace ST10050442_PROG6212_PART_1.Pages.Claims
 {
-    [Authorize] // Ensure this page requires authentication
+    [Authorize]
     public class FirstApprovalModel : PageModel
     {
         private readonly ILogger<FirstApprovalModel> _logger;
-        private readonly UserManager<ApplicationUser> _userManager; // Assuming you have an ApplicationUser class
+        private readonly UserManager<ApplicationUser> _userManager;
 
         public List<ClaimData> Claims { get; set; } = new List<ClaimData>();
-        public string StatusMessage { get; set; } // To hold the status message
-        public bool IsApproved { get; set; } // To determine if the last action was an approval
+        public string StatusMessage { get; set; }
+        public bool IsApproved { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string FilterStatus { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public DateTime? FilterStartDate { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public DateTime? FilterEndDate { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string FilterName { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string FilterStaffID { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public decimal? FilterHoursWorked { get; set; }
 
         public FirstApprovalModel(ILogger<FirstApprovalModel> logger, UserManager<ApplicationUser> userManager)
         {
@@ -33,8 +47,8 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
 
         public async Task<IActionResult> OnPostAsync(string action, int claimId)
         {
-            var user = await _userManager.GetUserAsync(User); // Get the currently logged-in user
-            var firstName = user.FirstName; // Assuming these properties exist in ApplicationUser
+            var user = await _userManager.GetUserAsync(User);
+            var firstName = user.FirstName;
             var lastName = user.LastName;
 
             if (action == "approve")
@@ -50,14 +64,14 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
                 IsApproved = false;
             }
 
-            await FetchClaimsAsync(); // Refresh claims after approval/rejection
-            return Page(); // Return the same page
+            await FetchClaimsAsync();
+            return Page();
         }
 
         private async Task FetchClaimsAsync()
         {
-            var user = await _userManager.GetUserAsync(User); // Get the currently logged-in user
-            int loggedInStaffID = user.StaffID; // Assuming that the StaffID property exists in your ApplicationUser class
+            var user = await _userManager.GetUserAsync(User);
+            int loggedInStaffID = user.StaffID;
 
             string connectionString = "Data Source=.;Initial Catalog=CMCS_DB;Integrated Security=True;TrustServerCertificate=True";
 
@@ -66,26 +80,57 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
                 await connection.OpenAsync();
                 string query = @"
                     SELECT 
-                        c.ClaimID, 
-                        c.StaffID, 
-                        l.FirstName + ' ' + l.LastName AS SubmitterName, 
-                        c.HoursWorked, 
-                        c.TotalAmount, 
+                        c.ClaimID, c.StaffID, l.FirstName + ' ' + l.LastName AS SubmitterName, 
+                        c.HoursWorked, c.TotalAmount, 
                         RTRIM(SUBSTRING(c.SupportingDocument, 17, LEN(c.SupportingDocument) - 16)) AS SupportingDocument,
-                        c.ClaimSubmissionDate, 
-                        c.FirstApprovalStatus, 
-                        c.FirstApprovalDate, 
-                        c.Description, 
-                        c.FirstApproverName
+                        c.ClaimSubmissionDate, c.FirstApprovalStatus, c.FirstApprovalDate, 
+                        c.Description, c.FirstApproverName
                     FROM Claims c
                     JOIN Lecturer l ON c.StaffID = l.StaffID
-                    WHERE FirstApprovalStatus = 'Pending'
-                    AND c.StaffID <> @StaffID;
-                ";
+                    WHERE FirstApprovalStatus = 'Pending' AND c.StaffID <> @StaffID";
+
+                List<SqlParameter> parameters = new List<SqlParameter> { new SqlParameter("@StaffID", loggedInStaffID) };
+
+                // Add filters if specified
+                if (!string.IsNullOrEmpty(FilterStatus))
+                {
+                    query += " AND c.FirstApprovalStatus = @FilterStatus";
+                    parameters.Add(new SqlParameter("@FilterStatus", FilterStatus));
+                }
+
+                if (FilterStartDate.HasValue)
+                {
+                    query += " AND c.ClaimSubmissionDate >= @FilterStartDate";
+                    parameters.Add(new SqlParameter("@FilterStartDate", FilterStartDate.Value));
+                }
+
+                if (FilterEndDate.HasValue)
+                {
+                    query += " AND c.ClaimSubmissionDate <= @FilterEndDate";
+                    parameters.Add(new SqlParameter("@FilterEndDate", FilterEndDate.Value));
+                }
+
+                if (!string.IsNullOrEmpty(FilterName))
+                {
+                    query += " AND (l.FirstName + ' ' + l.LastName) LIKE @FilterName";
+                    parameters.Add(new SqlParameter("@FilterName", "%" + FilterName + "%"));
+                }
+
+                if (!string.IsNullOrEmpty(FilterStaffID))
+                {
+                    query += " AND c.StaffID LIKE @FilterStaffID";
+                    parameters.Add(new SqlParameter("@FilterStaffID", "%" + FilterStaffID + "%"));
+                }
+
+                if (FilterHoursWorked.HasValue)
+                {
+                    query += " AND c.HoursWorked = @FilterHoursWorked";
+                    parameters.Add(new SqlParameter("@FilterHoursWorked", FilterHoursWorked.Value));
+                }
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@StaffID", loggedInStaffID); // Add the parameter to exclude the logged-in user's claims
+                    command.Parameters.AddRange(parameters.ToArray());
 
                     using (SqlDataReader reader = await command.ExecuteReaderAsync())
                     {
@@ -95,8 +140,8 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
                             {
                                 ClaimID = reader.GetInt32(0),
                                 StaffID = reader.GetInt32(1),
-                                FirstName = reader.GetString(2).Split(' ')[0], // First Name
-                                LastName = reader.GetString(2).Split(' ')[1], // Last Name
+                                FirstName = reader.GetString(2).Split(' ')[0],
+                                LastName = reader.GetString(2).Split(' ')[1],
                                 HoursWorked = reader.GetDecimal(3),
                                 TotalAmount = reader.GetDecimal(4),
                                 SupportingDocument = reader.GetString(5),
@@ -121,17 +166,19 @@ namespace ST10050442_PROG6212_PART_1.Pages.Claims
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 await connection.OpenAsync();
+                string query = @"
+                    UPDATE Claims
+                    SET FirstApprovalStatus = @Status, FirstApprovalDate = @ApprovalDate, FirstApproverName = @ApproverName
+                    WHERE ClaimID = @ClaimID";
 
-                string query = "UPDATE Claims SET FirstApprovalStatus = @Status, FirstApprovalDate = @ApprovalDate, FirstApproverName = @ApproverName WHERE ClaimID = @ClaimID";
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
+                    command.Parameters.AddWithValue("@ClaimID", claimId);
                     command.Parameters.AddWithValue("@Status", status);
                     command.Parameters.AddWithValue("@ApprovalDate", DateTime.Now);
                     command.Parameters.AddWithValue("@ApproverName", approverName);
-                    command.Parameters.AddWithValue("@ClaimID", claimId);
 
                     await command.ExecuteNonQueryAsync();
-                    _logger.LogInformation("Claim ID {ClaimID} updated to {Status} by {ApproverName}.", claimId, status, approverName);
                 }
             }
         }
